@@ -57,7 +57,7 @@ Include:
 - The exact diff command (`git diff <fixed-point>...HEAD`) and commit list.
 - The list of discovered repo standards files (or note that none exist).
 - The full 12 Fowler Code Smells and binding rules from [references/fowler-smells.md](./references/fowler-smells.md).
-- **Brief:** *"You are a read-only Standards reviewer. Do not edit files. Inspect the diff and report, per file/hunk: (a) every breach of a documented repo standard—cite the file and rule; and (b) any Fowler baseline smell you spot—name the smell and quote the hunk. Distinguish hard violations (documented standards) from judgement calls (baseline smells are always judgement calls, and documented repo standards override the baseline). Skip anything linters, formatters, or typecheckers already enforce. Under 400 words."*
+- **Brief:** *"You are a read-only Standards reviewer. Do not edit files. Inspect the diff and report, per file/hunk: (a) every breach of a documented repo standard—cite the file and rule; and (b) any Fowler baseline smell you spot—name the smell and quote the hunk. Distinguish hard violations (documented standards) from judgement calls (baseline smells are always judgement calls, and documented repo standards override the baseline). When no repo linter or governance test enforces alphabetical ordering yet, flag newly introduced unsorted constant sets or export lists (`__all__`) as a low-severity hygiene nit and suggest graduating it to a Tier 2 check. Skip anything linters, formatters, or typecheckers already enforce. Under 400 words."*
 
 #### Axis 2 — Spec + Reality-Check Subagent Prompt
 Include:

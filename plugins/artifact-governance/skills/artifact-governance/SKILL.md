@@ -49,6 +49,7 @@ Classify every substantial document or artifact into exactly one paradigm and pl
 `implementation_plan.md` and `walkthrough.md` are **cumulative append-only ledgers** for an entire release epoch or multi-milestone initiative—never single-task scratchpads.
 
 ### Non-Negotiable Rules
+0. **Mandatory Review Surface Trigger:** Before pausing for human (Mk1 Eyeball) sign-off or closing any multi-step implementation milestone, emit or append `# Milestone M+1` to `walkthrough.md` structured with the `pr-brief` human review surface (visual summary, Before/After evidence, inspection checklist, and Merge Danger).
 1. **Mandatory Tail Pre-Read:** Before modifying an existing `implementation_plan.md` or `walkthrough.md`, read the tail of the file to confirm its structure and identify the highest existing milestone number $M$.
 2. **Append `# Milestone M+1` Only:** Separate the new section with `---`, title it `# Milestone M+1: <Title>`, and write it using `write_file` with `Append: true` or a surgical tail `edit_file`.
 3. **Never Blindly Overwrite:** Calling `write_file(..., Overwrite: true)` on an existing `implementation_plan.md` or `walkthrough.md` with only a new task's content destroys prior milestone history and is strictly forbidden.

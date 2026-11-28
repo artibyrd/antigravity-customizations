@@ -27,7 +27,8 @@ Before drafting, ground the brief in the actual diff and runtime evidence:
 2. **Gather real evidence:** Check recent test/validator output, screenshots, or live probe results from this session. Never fabricate or extrapolate evidence—if Before/After proof is missing, run the check (if safe and local) or mark the gap explicitly for the user to supply.
 3. **Redact secrets first:** Replace tokens, cookies, API keys, passwords, or private credentials in any pasted output with `<REDACTED>`.
 4. **Choose delivery mode cleanly:**
-   - **Draft / walkthrough requested (default):** Output copy-ready Markdown directly in chat (or save to a walkthrough artifact if requested).
+   - **Milestone completion / Mk1 Eyeball review handoff (default after implementation):** Write or append `# Milestone M+1` to the session's `walkthrough.md` artifact (`artifact-governance` Living Document badge + append-only ledger) using the template below, then link the user to it without re-summarizing.
+   - **Standalone PR draft request (no implementation milestone):** Output copy-ready Markdown directly in chat.
    - **Create or update PR on GitHub requested:** Probe `gh auth status` first. If `gh` is installed and authenticated, confirm before creating/updating with `gh pr create` or `gh pr edit`. If `gh` is missing, unauthenticated, or offline, degrade gracefully—say so in one line and output the complete copy-ready Markdown without failing.
 
 ---

@@ -126,6 +126,7 @@ Only scaffold when the user opts in (recommended for multi-module or team reposi
 ## Module & Interface Design
 - Prefer deep modules with small, clear interfaces over shallow pass-through wrappers.
 - Keep public contracts explicit and well-typed; isolate external I/O behind thin adapters only when a real seam exists.
+- Keep unordered constant collections (constant sets/frozensets, export lists such as `__all__`, and opt-in `# sort: alpha` lists) sorted alphabetically so diffs stay clean and duplicates are obvious—enforce this mechanically via linters (e.g., Ruff `RUF022`) or `tests/governance/` rather than relying on manual review.
 
 ## Error Handling & Observability
 - Fail closed with actionable error context; never swallow exceptions silently or return synthetic fallback data in production paths.
@@ -205,6 +206,7 @@ in AGENTS.md.
 
 from __future__ import annotations
 
+import ast
 import re
 import unittest
 from pathlib import Path
@@ -219,8 +221,8 @@ LOCAL_PATH_PATTERNS = (
     re.compile(r"/" + r"Users/[A-Za-z0-9._-]+/"),
     re.compile(r"[A-Za-z]:\\" + r"Users\\[A-Za-z0-9._-]+\\"),
 )
-SCAN_EXTENSIONS = {".md", ".py", ".sh", ".json", ".toml", ".yaml", ".yml", ".just"}
-SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", "dist", "build", "target"}
+SCAN_EXTENSIONS = {".json", ".just", ".md", ".py", ".sh", ".toml", ".yaml", ".yml"}
+SKIP_DIRS = {".git", ".venv", "__pycache__", "build", "dist", "node_modules", "target", "venv"}
 
 
 class RepoGovernanceTests(unittest.TestCase):
@@ -249,6 +251,51 @@ class RepoGovernanceTests(unittest.TestCase):
                 if match:
                     leaks.append(f"{path.relative_to(REPO_ROOT)}: {match.group(0)}")
         self.assertEqual(leaks, [], f"Found machine-local path leaks: {leaks}")
+
+    def test_constant_string_sets_alphabetically_sorted(self) -> None:
+        violations: list[str] = []
+        for path in sorted(REPO_ROOT.rglob("*.py")):
+            if any(part in SKIP_DIRS for part in path.parts):
+                continue
+            source = path.read_text(encoding="utf-8", errors="ignore")
+            lines = source.splitlines()
+            try:
+                tree = ast.parse(source, filename=str(path))
+            except SyntaxError:
+                continue
+            for node in tree.body:
+                target_name: str | None = None
+                value: ast.expr | None = None
+                if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+                    target_name = node.targets[0].id
+                    value = node.value
+                elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+                    target_name = node.target.id
+                    value = node.value
+                if not target_name or not target_name.isupper() or value is None:
+                    continue
+
+                elts: list[ast.expr] | None = None
+                if isinstance(value, ast.Set):
+                    elts = value.elts
+                elif (
+                    isinstance(value, ast.Call)
+                    and isinstance(value.func, ast.Name)
+                    and value.func.id in {"frozenset", "set"}
+                    and len(value.args) == 1
+                    and isinstance(value.args[0], (ast.List, ast.Set, ast.Tuple))
+                ):
+                    elts = value.args[0].elts
+                elif isinstance(value, (ast.List, ast.Tuple)) and "# sort: alpha" in lines[node.lineno - 1]:
+                    elts = value.elts
+
+                if elts is None or len(elts) < 2:
+                    continue
+                if all(isinstance(el, ast.Constant) and isinstance(el.value, str) for el in elts):
+                    items = [str(el.value) for el in elts]  # type: ignore[union-attr]
+                    if items != sorted(items, key=str.casefold):
+                        violations.append(f"{path.relative_to(REPO_ROOT)}:L{node.lineno} {target_name}")
+        self.assertEqual(violations, [], f"Unsorted constant string collections: {violations}")
 
 
 if __name__ == "__main__":

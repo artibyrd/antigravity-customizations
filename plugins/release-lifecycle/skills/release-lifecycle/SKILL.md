@@ -48,12 +48,12 @@ State the detected mode explicitly at the top of your release checklist. Never b
    - Push the feature branch (only with user confirmation) and open/update the PR.
    - Verify CI checks are green. If the repo has a dev/staging deployment or live health probe, execute it and record the exact output.
 3. **Mk1 Eyeball Sign-Off *(Hard Human Gate)*:**
-   Present a crisp sign-off package to the user:
+   Before pausing for review, emit or append `# Milestone M+1` to the session's `walkthrough.md` artifact (following `artifact-governance` lifecycle badges + append-only ledger rules and `pr-brief`'s visual-first human review surface: smallest clear visual, Before/After Evidence, Mk1 Eyeball Walkthrough checklist, and Merge Danger):
    - Exact target version (`vX.Y.Z`) and version manifests to bump.
    - Summary of working-tree or branch diff (`git diff --stat` + key behavior changes).
-   - Passing QA / probe output.
-   - Merge or release risk (blast radius and rollback path).
-   - **Stop and wait for explicit human sign-off** before merging, tagging, pushing, or triggering a release.
+   - Passing QA / CI / live staging probe output.
+   - Merge or release risk (One-Way vs. Two-Way Door, blast radius, and rollback path).
+   - **Point the user to `walkthrough.md` and stop for explicit human sign-off** before merging, tagging, pushing, or triggering a release.
 
 ### Phase 2: Feature Version Release
 1. **Clean Working Tree & Parity:** Confirm all intended edits are staged/committed cleanly (`git diff --quiet` after commit) and every detected version manifest agrees on the target version.
