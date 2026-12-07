@@ -1,6 +1,6 @@
 # Antigravity Model & Swarm Matrix
 
-*Last verified: 2026-11-22. Checked automatically during Step 0 of `plan-model-advisor` against `swarm{action:"models", all:true}`.*
+*Last verified: 2026-12-06. Checked automatically during Step 0 of `plan-model-advisor` against `swarm{action:"models", all:true}`.*
 
 ---
 
@@ -10,12 +10,9 @@ Exact live model IDs reflected in this matrix (used by Step 0 to detect newly re
 
 - **Gemini 4 Neon:** `gemini-4-neon-low`, `gemini-4-neon-medium`, `gemini-4-neon-high`, `gemini-4-neon-xhigh`
 - **Gemini 4 Carbon:** `gemini-4-carbon-low`, `gemini-4-carbon-medium`, `gemini-4-carbon-high`
-- **Gemini 4 Argon:** `gemini-4-argon-low`, `gemini-4-argon-medium`, `gemini-4-argon-high`
 - **Gemini 4 Hydrogen:** `gemini-4-hydrogen-low`, `gemini-4-hydrogen-medium`, `gemini-4-hydrogen-high`, `gemini-4-hydrogen-xhigh`
 - **Orchestrator:** `gemini-pro-orchestrator` (`Orchestrator (Carbon)`), `gemini-pro-orchestrator-neon` (`Orchestrator (Neon)`), `gemini-pro-orchestrator-argon` (`Orchestrator (Argon)`)
-- **Legacy / Other Gemini:** `gemini-3.8-flash-low`, `gemini-3.8-flash-medium`, `gemini-3.8-flash-high`
 - **Claude:** `claude-opus-5-5-low`, `claude-opus-5-5-medium`, `claude-opus-5-5-high`, `claude-sonnet-5-5-low`, `claude-sonnet-5-5-medium`, `claude-sonnet-5-5-high`
-- **Open Weights:** `gpt-oss-120b-medium`
 
 ---
 
@@ -73,7 +70,7 @@ Swarms are **quota-heavy** and introduce coordination overhead; use them only wh
 | **Multi-Worker Parallel Swarm** | Multi-repo rollouts or multi-interface parity milestones (e.g., CLI / MCP / TUI / Web / Docs, or backend / client / extensions) *after* shared core contracts are locked. | **Coordinator:** `Gemini 4 Neon (High)` or `Carbon (High)`<br>**2–4 scoped authors:** `Gemini 4 Neon (High/XHigh)` (or `Hydrogen High` for pure docs/changelog work)<br>**1 `verifier` per 2–4 authors:** `Claude Opus 5.5 (High)` | Concurrent same-repo authors: `share` (each commits to its own working copy, then merges cleanly)<br>Read-only verifiers / non-overlapping single authors: `inherit`<br>Full clone isolation (destructive builds/env changes): `branch` |
 
 ### Swarm Guardrails
-- **Zero File Overlap:** Never assign two concurrent authors to the same file. Split by repo, subsystem, or interface boundary.
+- **Zero File Overlap:** Never assign two concurrent authors to the same file. Split by repo, subsystem, or interface boundary. *(If `workspace: "share"` is unsupported by the repository's VCS environment, fall back to `inherit` while strictly enforcing disjoint directory ownership.)*
 - **Prerequisites First:** Shared schemas, core domain models, and interface contracts must land before parallel workers fan out.
 - **Context-Window Slicing & Sparse Briefs:** Size each worker's assignment to a bite-sized vertical slice (~150k-token working budget) drawn from the ready task-graph frontier, and pass sparse context pointers (plan paths, file paths, commit SHAs, ADRs) instead of pasting long prose into briefs.
 - **Explicit Model Pinning:** Antigravity swarm coordinators default every worker to the coordinator's model unless the user explicitly specifies per-worker models—always provide a ready-to-paste launch instruction naming the exact model pins.

@@ -13,6 +13,8 @@ When a repository uses `just` (or a comparable task runner) for developer and op
   - Isolate read-only recipes (`status`, `diff`, `check`, `probe`) in safe groups (e.g., `[group('vcs: safe')]`, `[group('ops: safe')]`) so humans and agents can inspect freely.
   - Isolate mutating or destructive recipes (`commit`, `merge`, `deploy-prod`, `release`, `prune-all`) in gated groups (`[group('vcs: gated')]`, `[group('ops: gated')]`) protected by native `[confirm('...')]` guards.
 - **Point-of-Action Guidance Banners:** Print concise directional beacons directly from toolchain recipes and helper scripts (showing the verified state and exact next command) rather than stuffing long procedural checklists into `AGENTS.md`.
+- **Explicit Safe `[default]` Recipe:** Always declare an explicit `[default]` `[group('help')]` `default:` recipe running `@just --list` (with an optional short compass banner) so bare `just` never executes builds, tests, or the first imported recipe.
+- **Graceful Multi-Process Dev Teardown:** In dev-stack recipes spawning background servers, invoke binaries directly (avoiding nested `npm run` signal noise), detach interactive raw-TTY modes (`</dev/null`, e.g., Wrangler `--show-interactive-dev-session=false`), trap `INT`/`TERM` to signal each child process tree (`pkill -TERM -P` + `kill`), and `wait` with a bounded fallback before exiting `0`.
 
 ---
 
@@ -58,6 +60,7 @@ Before presenting web UI, dashboard, or static documentation changes for human s
 2. **Substantive DOM Mount:** Query the primary content root and assert meaningful rendered content (non-empty text, real mounted components—not blank shells or stuck loading spinners).
 3. **Playwright Lazy-Image Scroll Verification:** Browsers defer loading `<img loading="lazy">` elements until they enter the viewport. Always scroll each target image into view (`img.scrollIntoView()` or Playwright's `locator.scrollIntoViewIfNeeded()`) and wait for load **before** asserting `img.complete && img.naturalWidth > 0`. Asserting without scrolling produces false failures or forces teams to skip image checks.
 4. **Route & Viewport Sanity:** Exercise key deep-links, anchor navigation, and desktop/mobile viewports. Scope fixed-viewport app shells with container selectors (such as `body:has(.app-shell)`) so landing pages and docs retain unconstrained natural document scrolling.
+5. **Dark-UI & CVD Palette Verification:** Never trust hand-picked hex codes for dark-mode or color-vision-deficiency palettes by eye alone. Verify WCAG contrast against the real surface and pairwise CIELAB Delta-E under both normal trichromatic vision and Machado/Viénot CVD simulation (avoiding duplicate hue families), and lock the thresholds in a Tier 2 unit test.
 
 ---
 

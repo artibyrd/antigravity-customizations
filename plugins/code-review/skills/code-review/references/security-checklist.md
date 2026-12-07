@@ -12,6 +12,7 @@ If the diff touches **only** documentation, comments, changelogs, or static pros
 1. **Auth, Authorization & Trust Boundaries**
    - Unauthenticated or under-authorized endpoints, missing tenant/object ownership checks (IDOR), or trusting caller-supplied identity/role/family/text fields that must be derived or fetched server-side.
    - Fail-open guards where a parse error, empty value, or depth limit silently grants privilege or skips validation.
+   - Client-side offline caches (IndexedDB/localStorage) in multi-user apps that fail to wipe domain records on sign-out or account switch.
 2. **Injection & Unsafe Sinks**
    - Shell/command injection (`shell=True`, unescaped interpolation, wrapper/heredoc/subshell bypasses in command guards), SQL/NoSQL injection, path traversal (`../` escaping intended root), template injection, or unsafe deserialization (`pickle`, `yaml.load`).
    - Unsafe web/DOM sinks: interpolating untrusted or API-controlled fields into `.innerHTML`, `insertAdjacentHTML`, `document.write`, or inline `onclick="..."` handlers; unvalidated `<a href>` schemes (`javascript:`, `data:`) instead of `http:`/`https:` allowlists.
@@ -20,6 +21,7 @@ If the diff touches **only** documentation, comments, changelogs, or static pros
    - Untrusted XML/HTML/archive parsing (XXE, zip bombs, unbounded recursion).
 4. **Secrets & Cryptography**
    - Hardcoded API keys, tokens, private keys, or credentials committed in code, fixtures, or scripts; secrets logged or echoed into errors/artifacts without `<REDACTED>` scrubbing.
+   - Auth or signing secrets that accept missing, short (`< 32` chars), or library-default fallback values instead of failing closed.
    - Signature/MAC verification flaws (non-constant-time comparison, unverified payload fields, signing untrusted remote input with a server's sovereign key, weak RNG for security tokens).
 5. **Concurrency, Atomicity & Resource Limits**
    - Check-then-act races on leases, locks, quotas, or file creation; missing rate limits or unbounded memory/CPU amplification on public inputs.

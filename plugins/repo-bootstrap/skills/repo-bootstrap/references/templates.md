@@ -20,6 +20,7 @@ Target ~250–400 tokens on initial creation so the hard `<800`-token ceiling le
 - Never silently fabricate mock data or fallback values in production code paths.
 
 ## Class β (P1 — Execution & Delivery)
+- Work on feature/fix branches (`feat/<slug>`, `fix/<slug>`) once a baseline exists on `main`, and merge via reviewed PRs after human sign-off.
 - Run the fast local verification suite (`just check` or the project's test/lint command) before reporting work complete.
 - Keep diffs focused on the agreed scope; ask before widening architectural boundaries or adding new dependencies.
 - Keep mutating workflows behind explicit confirmation gates rather than mixing them into read-only inspection commands.
@@ -48,6 +49,7 @@ import 'just/safe.just'
 import 'just/gated.just'
 
 # Show available recipes grouped by safety level
+[default]
 [group('meta: safe')]
 default:
     @just --list
