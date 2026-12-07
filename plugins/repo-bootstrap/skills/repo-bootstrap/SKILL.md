@@ -36,8 +36,8 @@ Then probe tool readiness using **only** safe, read-only invocations (discrete c
 
 | Tool / Area | Safe Read-Only Probe Command | Notes |
 | :--- | :--- | :--- |
-| **Git** | `git --version` and `git rev-parse --abbrev-ref HEAD` | If not inside a git repo, note `not initialized` (do not run `git init` automatically). Never use `git branch` (`git branch -D` prefix overlap). |
-| **GitHub CLI** | `gh --version` and (if installed) `gh auth status` | Read-only status check; degrade gracefully if unauthenticated or offline. Treat `gh auth status` strictly as a one-off probe (never Always Allow `gh auth`). |
+| **Git** | `git --version`, `git rev-parse --abbrev-ref HEAD`, and `git remote -v` | If not inside a git repo, note `not initialized` (do not run `git init` automatically). Never use `git branch` (`git branch -D` prefix overlap). If no `origin` remote exists, ask in Phase 3 whether to create a **public** or **private** GitHub repo (or stay local-only). |
+| **GitHub CLI** | `gh --version` and (if installed) `gh auth status` | Read-only status check; if unauthenticated and the user wants PR/upstream repo workflows, prompt them to run `gh auth login` (never auto-approve `gh`). Treat `gh auth status` strictly as a one-off probe (never Always Allow `gh auth`). |
 | **Task Runner** | `just --version` | Optional; required only if scaffolding `Justfile`. |
 | **Python** | `python3 --version` | Used for zero-dependency governance tests (`tests/governance/`). |
 | **Detected Stack Tools** | Prefer read-only PATH presence checks (`command -v <tool>`)—or one-off `--version` / `version` checks when version numbers matter—only for tools matching detected manifests (`ruff`, `pytest`, `mypy`, `node`, `pnpm`, `prettier`, `eslint`, `cargo`, `go`, `shellcheck`). | Skip tools unrelated to the detected stack. Treat any direct `--version` probe on a subcommand-less binary strictly as a one-off check (never Always Allow the single-token binary prefix). |
@@ -69,6 +69,7 @@ Present the Environment Readiness Table and Repository Audit to the user, then a
 3. **Optional review-only `CODING_STANDARDS.md`** — Tier 1.5 repo-wide style judgement calls read *only* by reviewers (never implementers), keeping `AGENTS.md` lean. Recommend skipping in small single-purpose repos.
 4. **Lazy `GLOSSARY.md` & `docs/adr/` starter** — Domain vocabulary file (zero implementation details) plus `docs/adr/README.md` with the 3-part Historical ADR gate (hard to reverse + surprising without context + real trade-off) and immutable ADR template.
 5. **`tests/governance/` placeholder** — Fast (`<0.3s`), zero-dependency Python `unittest` starter enforcing the `AGENTS.md` `<800`-token ceiling and checking for accidental machine-local path leaks.
+6. **Upstream GitHub Repo & First PR *(when `origin` is absent)*** — Ask whether the new repo should be **public**, **private**, or **local-only** so the initial baseline can be pushed to `main` and subsequent changes opened via feature branch + PR (prompting `gh auth login` first if `gh` is unauthenticated).
 
 Wait for explicit confirmation of the selected items before writing a single file.
 
