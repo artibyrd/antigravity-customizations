@@ -1,7 +1,7 @@
 {
   "name": "artifact-governance",
   "displayName": "Artifact Governance",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Governs Living Document vs. Historical Artifact lifecycles, enforces the Append-Only Ledger Protocol for implementation_plan.md and walkthrough.md with transcript_full.jsonl recovery, keeps scratch scripts clean, and captures cited primary-source research notes.",
   "author": {
     "name": "Arthur Davis",

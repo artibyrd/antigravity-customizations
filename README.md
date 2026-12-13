@@ -3,7 +3,7 @@
 [![Validate Customizations](https://github.com/artibyrd/antigravity-customizations/actions/workflows/validate.yml/badge.svg)](https://github.com/artibyrd/antigravity-customizations/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-A modular, version-controlled collection of **20 reusable Google Antigravity plugins**—shipping **18 skills** (on-demand workflow instructions for the AI) and **2 native lifecycle hook plugins** (automatic safety & hygiene checks), and structured to grow cleanly into custom subagents (separate AI workers for isolated subtasks), rules (always-on instructions), and MCP (Model Context Protocol) tool bundles.
+A modular, version-controlled collection of **21 reusable Google Antigravity plugins**—shipping **19 skills** (on-demand workflow instructions for the AI) and **2 native lifecycle hook plugins** (automatic safety & hygiene checks), and structured to grow cleanly into custom subagents (separate AI workers for isolated subtasks), rules (always-on instructions), and MCP (Model Context Protocol) tool bundles.
 
 Every plugin under [`plugins/`](./plugins) is self-contained and intentionally scoped to **one coherent workflow**, so you can adopt individual plugins **à la carte** without pulling in unrelated opinions or mandatory setup wizards.
 
@@ -47,7 +47,7 @@ Register the repo's `plugins/` directory in `~/.gemini/config/plugins.json` so u
 }
 ```
 
-**Or load all 20 plugins** (and toggle individual plugins on/off anytime inside Antigravity's **Customizations / Plugins** UI):
+**Or load all 21 plugins** (and toggle individual plugins on/off anytime inside Antigravity's **Customizations / Plugins** UI):
 
 ```json
 {
@@ -74,7 +74,7 @@ Re-run `agy plugin install` to update a copied plugin, or run `agy plugin uninst
 
 After editing `~/.gemini/config/plugins.json`, reload Antigravity (or start a new chat session) so Antigravity picks up the new entries. Open Antigravity's **Customizations / Plugins** UI to confirm your plugins appear (if missing, verify `path` is absolute and your JSON is valid); you can toggle loaded plugins on/off there anytime.
 
-* **Skills (18 plugins):** Activate in three ways—automatically when your request matches the skill's description, explicitly by naming it in chat (e.g., *"Implement this feature with `tdd`"* or *"Run `code-review` since `main`"*), or by clicking one of the plugin's **`suggestedPrompts`** (starter prompt chips shown in Antigravity's UI for enabled plugins).
+* **Skills (19 plugins):** Activate in three ways—automatically when your request matches the skill's description, explicitly by naming it in chat (e.g., *"Implement this feature with `tdd`"* or *"Run `code-review` since `main`"*), or by clicking one of the plugin's **`suggestedPrompts`** (starter prompt chips shown in Antigravity's UI for enabled plugins).
 * **Lifecycle Hooks (2 plugins — `git-guardrails`, `workspace-hygiene-hooks`):** Run **automatically** around the AI's tool actions with zero prompting—here, `PreToolUse` runs right before a shell command executes, `PostToolUse` runs right after the AI edits a file, and `Stop` runs right before the AI finishes its reply. To confirm `python3` is resolved and hooks fire cleanly, run the [Quick Smoke Test](./plugins/git-guardrails/README.md#quick-smoke-test). Toggle an entire hook plugin off anytime in Antigravity's **Customizations / Plugins** UI *(to disable just one hook inside a multi-hook plugin without modifying your live-synced clone, omit it via `include_only`—`plugins.json` has no `exclude` key—copy it into `~/.gemini/config/plugins/` via Option 2, and follow the disable note in its `README.md`)*.
 * **Your first feature with the Starter Pack:** Create a feature branch (`git checkout -b feat/my-feature`) → type Antigravity's built-in `/plan` command paired with `tdd` (e.g., `/plan Add promo codes to checkout — use tdd to propose public test seams first`) to generate `implementation_plan.md` (visible in Antigravity's Artifacts pane) → ask *"Review `implementation_plan.md` with `plan-model-advisor`"* and apply its recommended model/effort (reasoning depth) or `/teamwork` prompt → build and commit your changes test-first (*"Implement `implementation_plan.md` with `tdd`"*, while `git-guardrails` protects your repo in the background) → ask *"Run `code-review` since `main`"*. You do **not** need to pre-create `AGENTS.md`, `GLOSSARY.md`, or a `Justfile`—every plugin works out of the box on any repo. New to the full workflow? Jump straight to the **[Agentic Pair Programming Protocol](./docs/agentic-pair-programming-protocol.md)** and its **[Checkout Promo Codes Worked Example](./docs/agentic-pair-programming-protocol.md#worked-example-end-to-end-feature-walkthrough)**.
 
@@ -96,7 +96,7 @@ After editing `~/.gemini/config/plugins.json`, reload Antigravity (or start a ne
 * **[Always-On Guardrail Hooks (2 Plugins)](#always-on-guardrail-hooks-2-plugins)**
   * [`git-guardrails`](#git-guardrails) — Hard-blocks destructive git ops & prompts on push
   * [`workspace-hygiene-hooks`](#workspace-hygiene-hooks) — Auto-formats edits & checks stray root files
-* **[Situational Diagnostics, Design & Ops Skills (10 Plugins)](#situational-diagnostics-design--ops-skills-10-plugins)**
+* **[Situational Diagnostics, Design & Ops Skills (11 Plugins)](#situational-diagnostics-design--ops-skills-11-plugins)**
   * [`diagnosing-bugs`](#diagnosing-bugs) — 6-phase hypothesis-driven debugging loop
   * [`architecture-review`](#architecture-review) — Deep Modules, Design-It-Twice & hotspot audits
   * [`reality-check-audit`](#reality-check-audit) — Cross-model adversarial outsider assessment
@@ -107,12 +107,13 @@ After editing `~/.gemini/config/plugins.json`, reload Antigravity (or start a ne
   * [`repo-bootstrap`](#repo-bootstrap) — Optional Day-0 governance file scaffolder
   * [`prototype`](#prototype) — Throwaway interactive HTML logic & UI demos
   * [`wizard`](#wizard) — Interactive bash runbooks for human-only ops
+  * [`colab-gpu`](#colab-gpu) — Cost-safe Google Colab GPU offload & cleanup via `colab-mcp`
 * **[Architecture & Workflow Guides](#architecture--workflow-guides)**
   * [Agentic Pair Programming Protocol](./docs/agentic-pair-programming-protocol.md)
   * [Upstream Adaptations, Provenance & Deviations](./docs/upstream-adaptations-and-deviations.md)
 
 Every plugin carries a short **Origin** label:
-* **`Original`** *(6 plugins)* — Authored natively for Google Antigravity from our own workflows.
+* **`Original`** *(7 plugins)* — Authored natively for Google Antigravity from our own workflows.
 * **`Combined`** *(9 plugins — Original + [`mattpocock/skills`](https://github.com/mattpocock/skills), MIT)* — Synthesizes upstream concepts with our own Antigravity patterns and guardrails; each plugin's `README.md` explains what came from upstream vs. what was added or altered.
 * **`Adapted`** *(5 plugins — [`mattpocock/skills`](https://github.com/mattpocock/skills), MIT)* — Directly translated for Antigravity's native conventions while preserving the core upstream workflow.
 
@@ -199,7 +200,7 @@ Keeps edited files formatted and your repo root clean *(see its README for suppo
 
 ---
 
-### Situational Diagnostics, Design & Ops Skills (10 Plugins)
+### Situational Diagnostics, Design & Ops Skills (11 Plugins)
 
 #### `diagnosing-bugs`
 `Adapted` · [Plugin README](./plugins/diagnosing-bugs/README.md)
@@ -267,11 +268,18 @@ Builds throwaway demos to answer UX or logic questions fast before writing produ
 Generates safe, interactive bash runbooks walking humans step by step through tasks agents cannot perform (infra provisioning, CI secrets, third-party dashboards, production switchovers).
 * **Built-in hygiene:** Uses its bundled `template.sh` with silent `read -rs` secret prompts and `[y/N]` confirmation gates.
 
+#### `colab-gpu`
+`Original` · [Plugin README](./plugins/colab-gpu/README.md)
+
+Disciplined workflow for offloading GPU-bound workloads—model training/fine-tuning, large-scale embeddings/clustering, batch open-weights LLM inference, headless media/3D rendering, and parallel simulations—to Google Colab via [`googlecolab/colab-mcp`](https://github.com/googlecolab/colab-mcp) using your Google AI plan's Colab Compute Units.
+* **Cost & pairing guardrails:** Enforces fit checks, 60-second browser pairing warnings, runtime probing, CPU/T4-first debugging before bursting to higher-tier GPUs, and Colab Secrets hygiene.
+* **Clean teardown:** Verifies outputs are exported off the ephemeral VM, then terminates and deletes the backend VM via `google.colab.runtime.unassign()` (with **Runtime → Manage sessions** fallback).
+
 ---
 
 ### Architecture & Workflow Guides
-* **[Agentic Pair Programming Protocol](./docs/agentic-pair-programming-protocol.md)** — End-to-end walkthrough showing how the 8 core lifecycle skills, 2 always-on hook plugins, 10 situational skills, and native Antigravity slash commands chain together across a real feature.
-* **[Upstream Adaptations, Provenance & Deviations](./docs/upstream-adaptations-and-deviations.md)** — Optional background for maintainers and `mattpocock/skills` migrants: full 20-plugin provenance matrix, rationale for our Antigravity deviations, and upstream audit notes.
+* **[Agentic Pair Programming Protocol](./docs/agentic-pair-programming-protocol.md)** — End-to-end walkthrough showing how the 8 core lifecycle skills, 2 always-on hook plugins, 11 situational skills, and native Antigravity slash commands chain together across a real feature.
+* **[Upstream Adaptations, Provenance & Deviations](./docs/upstream-adaptations-and-deviations.md)** — Optional background for maintainers and `mattpocock/skills` migrants: full 21-plugin provenance matrix, rationale for our Antigravity deviations, and upstream audit notes.
 
 ---
 
@@ -283,7 +291,7 @@ Plugins in this repository avoid baking in personal machine paths, account tiers
 # Personal Antigravity Preferences
 
 - Default `plan-model-advisor` profile: `balanced`
-- Always run `plan-model-advisor` and pause for confirmation before executing an implementation plan.
+- **Two-Gate Plan Protocol (`plan-model-advisor`):** Keep plan approval and execution approval in separate turns. (1) Present draft `implementation_plan.md` alone—wait for approval before running `plan-model-advisor`. (2) Once the user approves the plan (applying any final feedback first), run `plan-model-advisor` on the finalized plan, present its **Model & Swarm Execution Brief**, and **stop with zero repo/git edits** until the user explicitly confirms execution or switches model/swarm settings.
 ```
 
 Built-in `plan-model-advisor` profiles (specific model names below are Antigravity's current catalog models and auto-refresh before each review):
@@ -320,7 +328,7 @@ Customizable core skills (`architecture-review`, `artifact-governance`, `bootstr
 
 ```text
 antigravity-customizations/
-├── plugins/                                     # 20 standalone plugins (one directory per plugin)
+├── plugins/                                     # 21 standalone plugins (one directory per plugin)
 │   ├── code-review/                             # Example skill plugin layout
 │   │   ├── plugin.json                          # Official Antigravity manifest
 │   │   ├── README.md                            # Standalone plugin docs & attribution
@@ -332,7 +340,7 @@ antigravity-customizations/
 │   │   ├── README.md
 │   │   ├── hooks.json                           # MUST live at plugin root
 │   │   └── hooks/guard_git.py                   # Built-in Python stdlib hook script (no pip install)
-│   └── ... (18 more standalone plugins)
+│   └── ... (19 more standalone plugins)
 ├── docs/
 │   ├── agentic-pair-programming-protocol.md     # End-to-end workflow + situational skill matrix
 │   └── upstream-adaptations-and-deviations.md   # Provenance, deviations & upstream audit

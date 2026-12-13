@@ -1,17 +1,21 @@
 ---
 name: plan-model-advisor
 description: >-
-  Reviews an implementation plan and recommends the optimal Antigravity model
-  settings, effort levels, cross-family review passes, and swarm configurations
-  for executing it. Use when the user asks to review an implementation plan for
-  model or swarm selection, asks which model/effort/swarm settings to use for
-  upcoming work, or right after finalizing an implementation plan when execution
-  routing advice is requested.
+  Reviews an approved implementation plan and recommends the optimal
+  Antigravity model settings, effort levels, cross-family review passes, swarm
+  configurations, and optional cloud GPU offload callouts for executing it.
+  Enforces the Two-Gate Plan Protocol: wait for plan approval before running
+  (never bundle into an initial unapproved draft turn unless explicitly asked),
+  then present the brief and stop with zero repo or git edits until execution
+  is confirmed. Use after an implementation plan is approved or when the user
+  explicitly asks for model, effort, or swarm routing advice.
 ---
 
 # Plan Model Advisor
 
-Evaluates an implementation plan and produces a concise **Model & Swarm Execution Brief** tailored to the plan's risk profile and the user's optimization tier (`quality-first`, `balanced`, or `quota-saver`).
+Evaluates an approved implementation plan and produces a concise **Model & Swarm Execution Brief** tailored to the plan's risk profile and the user's optimization tier (`quality-first`, `balanced`, or `quota-saver`).
+
+**Two-Gate Plan Protocol:** Keep plan approval and execution approval in separate turns. Wait for the user to approve `implementation_plan.md` (applying any final feedback to the plan first) before running this skill—unless the user explicitly asks for routing advice on a draft. After presenting the brief, **stop with zero repository or git edits** until the user explicitly confirms execution or switches model/swarm settings.
 
 Read [references/model-matrix.md](./references/model-matrix.md) for current model capabilities, effort tiers, profile policies, and swarm patterns before making recommendations.
 
@@ -52,6 +56,7 @@ Evaluate each phase or milestone of the plan against:
 | **Verification Coverage** | Whether strict automated gates (lint, typecheck, governance tests, unit/integration suites) catch regressions immediately vs. subtle logic/security flaws that tests may miss. |
 | **Blindsided-Author Risk** | Whether the change is high-stakes enough that the authoring model could rationalize away its own edge cases, warranting a fresh-session cross-family review. |
 | **Parallelism & Swarm Fit** | Whether phases decompose into collision-free ownership boundaries (separate repos, decoupled interfaces, distinct modules) or benefit from an automated author ↔ verifier loop vs. staying single-agent. |
+| **Compute & Accelerator Offload** | Offline GPU or batch-compute phases—such as model training/fine-tuning, large-scale embeddings or clustering, batch open-weights LLM inference/evals, headless media/3D rendering, or parallel simulation sweeps—that benefit from offloading to cloud GPUs. |
 
 ### 3. Select Model & Swarm Settings
 Consult [references/model-matrix.md](./references/model-matrix.md) for the active profile (`quality-first`, `balanced`, or `quota-saver`) and apply these cross-cutting guardrails:
@@ -77,11 +82,13 @@ Present a concise, scannable brief using this structure:
      - **Coordinator Model**, **Sequencing Gate** (prerequisite contracts/phases that must land first), and **Ready Frontier** (which slices can run concurrently right away).
      - **Worker Roster Table**: `Worker Name` | `Owns (No Overlap)` | `Workspace` | `Model & Effort` | `Role`
      - **Ready-to-Paste Launch Prompt**: A concise 1–2 sentence instruction the user can paste into `/teamwork` enforcing the exact worker split, workspace isolation, per-worker model pinning, and sparse context pointers (referencing plan/doc paths rather than pasting long prose).
+7. **Cloud GPU Offload** *(conditional — include ONLY when Step 2 flags genuine GPU/batch-compute phases; omit this section completely on standard CPU/web plans)* — 1–2 lines naming the specific offloadable phase(s) and noting cloud GPU execution options (such as `colab-mcp` / a Colab GPU workflow skill if available).
 
 ---
 
 ## Validation
 Before finalizing the brief, verify that:
+- Zero repository files or git branches were modified in this routing turn (stop and await explicit execution confirmation).
 - Step 0 live model freshness check was performed (and `references/model-matrix.md` was updated first if new/retired models were detected).
 - Factual questions about the repo or plan were answered by reading files directly rather than asking the user.
 - Every recommended model name and effort tier matches an actual live option in [references/model-matrix.md](./references/model-matrix.md).
