@@ -2,7 +2,7 @@
   "name": "colab-gpu",
   "displayName": "Colab GPU",
   "version": "1.0.0",
-  "description": "Disciplined workflow for offloading GPU-bound ML training, batch open-weights inference, FAISS clustering, headless 3D baking, and simulation sweeps to Google Colab via colab-mcp—enforcing runtime probes, CPU/T4-first CCU cost hygiene, artifact export, and programmatic runtime.unassign() teardown.",
+  "description": "Disciplined workflow for offloading GPU-bound ML training, batch inference, data/embedding jobs, headless rendering, and parallel simulations to Google Colab via colab-mcp—enforcing runtime probes, CPU/T4-first Compute Unit hygiene, artifact export, and programmatic runtime.unassign() teardown.",
   "author": {
     "name": "Arthur Davis",
     "url": "https://github.com/artibyrd"
@@ -13,8 +13,8 @@
     "url": "https://github.com/artibyrd/antigravity-customizations"
   },
   "suggestedPrompts": [
-    "Run this training or batch-inference job on Colab GPU with colab-gpu cost hygiene",
-    "Pair with Google Colab, probe the attached runtime, and stage our GPU experiment",
+    "Run this GPU training or batch-inference job on Google Colab with colab-gpu cost hygiene",
+    "Pair with Google Colab, probe the attached runtime, and run a smoke test",
     "Verify all Colab outputs are exported and tear down the active Colab runtime cleanly"
   ]
 }

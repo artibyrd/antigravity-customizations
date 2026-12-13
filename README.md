@@ -271,8 +271,8 @@ Generates safe, interactive bash runbooks walking humans step by step through ta
 #### `colab-gpu`
 `Original` · [Plugin README](./plugins/colab-gpu/README.md)
 
-Disciplined workflow for offloading GPU-bound ML training, TFLM quantization, large embedding/FAISS clustering, batch open-weights LLM inference, headless 3D baking, and RL/Monte Carlo sweeps to Google Colab via [`googlecolab/colab-mcp`](https://github.com/googlecolab/colab-mcp) using your Google AI plan's Colab Compute Units.
-* **Cost & pairing guardrails:** Enforces fit checks, 60-second browser pairing warnings, runtime probing, CPU/T4-first debugging before bursting to L4/A100/H100, and Colab Secrets hygiene.
+Disciplined workflow for offloading GPU-bound workloads—model training/fine-tuning, large-scale embeddings/clustering, batch open-weights LLM inference, headless media/3D rendering, and parallel simulations—to Google Colab via [`googlecolab/colab-mcp`](https://github.com/googlecolab/colab-mcp) using your Google AI plan's Colab Compute Units.
+* **Cost & pairing guardrails:** Enforces fit checks, 60-second browser pairing warnings, runtime probing, CPU/T4-first debugging before bursting to higher-tier GPUs, and Colab Secrets hygiene.
 * **Clean teardown:** Verifies outputs are exported off the ephemeral VM, then terminates and deletes the backend VM via `google.colab.runtime.unassign()` (with **Runtime → Manage sessions** fallback).
 
 ---

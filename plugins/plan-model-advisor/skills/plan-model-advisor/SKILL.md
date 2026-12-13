@@ -56,7 +56,7 @@ Evaluate each phase or milestone of the plan against:
 | **Verification Coverage** | Whether strict automated gates (lint, typecheck, governance tests, unit/integration suites) catch regressions immediately vs. subtle logic/security flaws that tests may miss. |
 | **Blindsided-Author Risk** | Whether the change is high-stakes enough that the authoring model could rationalize away its own edge cases, warranting a fresh-session cross-family review. |
 | **Parallelism & Swarm Fit** | Whether phases decompose into collision-free ownership boundaries (separate repos, decoupled interfaces, distinct modules) or benefit from an automated author ↔ verifier loop vs. staying single-agent. |
-| **Compute & Accelerator Offload** | Offline GPU/batch-compute phases such as ML training or TFLM quantization, large embedding/FAISS clustering, batch open-weights LLM inference/benchmarking, headless 3D/asset baking, or RL/Monte Carlo sweeps that benefit from offloading to cloud GPUs. |
+| **Compute & Accelerator Offload** | Offline GPU or batch-compute phases—such as model training/fine-tuning, large-scale embeddings or clustering, batch open-weights LLM inference/evals, headless media/3D rendering, or parallel simulation sweeps—that benefit from offloading to cloud GPUs. |
 
 ### 3. Select Model & Swarm Settings
 Consult [references/model-matrix.md](./references/model-matrix.md) for the active profile (`quality-first`, `balanced`, or `quota-saver`) and apply these cross-cutting guardrails:
