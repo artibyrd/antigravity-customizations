@@ -5,7 +5,7 @@ An Antigravity plugin that codifies a disciplined **4-phase delivery and continu
 ## Why Use It?
 
 - **Self-Contained Graceful Preflight:** Probes `git` remotes, `gh auth status`, `.github/workflows/`, `Justfile`/`Makefile`, `CHANGELOG.md`, `ROADMAP.md`, and version manifests first—never assumes GitHub Actions, `gh` CLI, or cloud staging exists, and degrades smoothly to a local-only release cadence when they are absent.
-- **4-Phase Delivery & Continuous Learning Cadence:** Separates feature delivery (`vX.Y.0`) from post-release process/governance hardening (`vX.Y.1`) via a structured **Local QA → PR/Dev Probe → Mk1 Eyeball Sign-Off → Feature Release → `/learn` Retrospective → Lean Patch Release** loop.
+- **4-Phase Delivery & Continuous Learning Cadence:** Separates feature delivery (`vX.Y.0`) from post-release process/governance hardening (`vX.Y.1`) via a structured **Local QA → PR/Dev Probe → Mk1 Eyeball Sign-Off → Feature Release → `/learn` Retrospective → Split Upstream Plugin PR & Lean Patch Release** loop (skipping no-op downstream patches when all learnings ship upstream).
 - **`CHANGELOG.md` vs. `ROADMAP.md` Symmetry:** Keeps historical shipped reality (`CHANGELOG.md`) and the living forward backlog (`ROADMAP.md`) strictly synchronized at every release boundary.
 - **Topological Multi-Repo PR Merge Order:** Prevents stale clones and broken deploy pipelines by ordering merges strictly from upstream content/contract/library repos to downstream deploy pipelines and portals.
 

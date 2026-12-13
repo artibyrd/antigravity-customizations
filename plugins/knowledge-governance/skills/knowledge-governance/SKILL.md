@@ -54,9 +54,13 @@ The **implementer** carries the highest context pressure (exploring code, editin
 6. **`Retired`** — Obsolete rule removed and documented with rationale in Tier 3 docs/changelog.
 
 ### The `/learn` Admission Gate
-Before admitting any new rule into Tier 0 `AGENTS.md`, prove all three gates:
+Before admitting any new rule into Tier 0 `AGENTS.md` (or any project-local overlay/skill), pass every candidate through these gates in order:
+0. **"Project-local or upstream reusable?" (Upstream Portability Gate):** When the workspace pairs with an external/shared plugin repository (discovered via installed plugins, `.agents/overrides/`, or `~/.gemini/config/plugins.json`), classify scope before choosing a tier:
+   - **Upstream Shared Plugin Repo:** Generalizable workflow, skill, hook, validator, or prompt-craft improvement that benefits *any* repository and carries zero project-specific terms, domains, or paths.
+   - **Project-Local:** Repo-specific invariants, tests, domain skills, or `.agents/overrides/<skill>.md` deltas.
+   - **Split & Prune (Overlay Promotion):** Extract the reusable mechanic upstream, keep only the project-specific delta in `.agents/overrides/<skill>.md`, and delete overlay lines superseded upstream.
 1. **"Why not a test?" (Tier 2 Gate):** Prove no linter rule, pre-commit hook, or fast governance test can assert it deterministically. If a machine can check it, build the check and stop—never add prose to `AGENTS.md`.
-2. **"Why not a skill or `CODING_STANDARDS.md`?" (Tier 1 / 1.5 Gate):** Prove the rule applies to *every turn* across the whole repo. If it is subsystem-scoped, route to a Tier 1 skill. If it is a repo-wide judgement call enforced at review time, route to optional Tier 1.5 `CODING_STANDARDS.md`.
+2. **"Why not a skill or `CODING_STANDARDS.md`?" (Tier 1 / 1.5 Gate):** Prove the rule applies to *every turn* across the whole repo. If it is subsystem-scoped, route to a Tier 1 skill (or upstream shared plugin per Gate 0). If it is a repo-wide judgement call enforced at review time, route to optional Tier 1.5 `CODING_STANDARDS.md`.
 3. **Token Budget Impact (<800-Token Gate):** Estimate `AGENTS.md` tokens (`word_count * 1.33`). If adding the rule would exceed 800 tokens, identify an existing rule to demote, compress, or retire first.
 
 ---
@@ -93,5 +97,5 @@ Invariants and Architecture Decision Records (ADRs) are complementary—never co
 When asked to run a retrospective or improve the agent environment after a session:
 1. Read [references/retro-checklist.md](./references/retro-checklist.md).
 2. Inspect the primary sources for the specified session (defaulting to the current session; inspect session logs/transcripts if the user points to an earlier run).
-3. Inspect the repo's existing check/lint/CI configuration before proposing new automated checks.
-4. Classify each candidate across the 7 diagnostic categories, route every proposed rule through the **4-Tier Taxonomy** and **`/learn` Admission Gate**, and present findings **ranked by severity**.
+3. Inspect the repo's existing check/lint/CI configuration before proposing new automated checks, plus any installed upstream plugins/hooks that fired during the session and any `.agents/overrides/*.md` overlays ready for **Overlay Promotion** upstream.
+4. Classify each candidate across the 7 diagnostic categories, apply **Gate 0 (Upstream Portability)** and the **4-Tier Taxonomy** / **`/learn` Admission Gate**, and present findings **ranked by severity** (partitioned into **Upstream Shared Plugin Candidates** and **Project-Local Candidates**). If an upstream plugin repo is not checked out locally, list its findings under `## Upstream Candidates` without failing.
