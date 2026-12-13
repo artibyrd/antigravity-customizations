@@ -64,14 +64,14 @@ State the detected mode explicitly at the top of your release checklist. Never b
 ### Phase 3: `/learn` Retrospective
 Immediately after the feature version ships, capture institutional memory while context is fresh:
 1. Trigger or prepare for Antigravity's native `/learn` workflow (or write a concise `learning_proposal.md` artifact).
-2. Review session corrections, recurring failure modes, missing checks, and workflow friction.
-3. Prefer graduating mechanical discoveries into **fast automated tests or linters** rather than bloating prompt steering files (`AGENTS.md`).
+2. Review session corrections, recurring failure modes, missing checks, workflow friction, and `.agents/overrides/*.md` overlays ready for upstream promotion.
+3. Partition approved findings into **Upstream Shared Plugin Candidates** (reusable across any repo with zero project coupling, when a shared plugin repo is in use) vs. **Project-Local Candidates**, preferring **fast automated tests or linters** over bloating `AGENTS.md`.
 
-### Phase 4: Lean Patch Release (`vX.Y.Z+1`)
-Ship the codified improvements as a small, focused patch release—never mixing new product features into the learning patch:
-1. Apply approved rule refinements, skill updates, and new shift-left tests.
-2. Re-run the local QA suite and confirm a clean working tree.
-3. Bump to the next patch version (`vX.Y.Z+1`), add a concise `CHANGELOG.md` entry, commit, tag, and ship (subject to the detected mode and user confirmation).
+### Phase 4: Lean Patch Release (`vX.Y.Z+1`) & Split Upstream Delivery
+Ship codified improvements cleanly without mixing new product features into the learning patch:
+1. **Upstream Shared Plugin PR First *(when upstream learnings exist)*:** Cut a branch in the shared plugin repo, apply generalized changes, run its own local QA (`just check`), and open/merge its standalone PR first using that repo's own versioning and PR conventions (never coupling it to the downstream project's release tags).
+2. **Downstream Project Lean Patch (`vX.Y.Z+1`):** Apply approved project-local rule refinements, skill/overlay updates (pruning any overlay lines graduated upstream), and new shift-left tests. Re-run local QA, confirm a clean working tree, bump to `vX.Y.Z+1`, add a concise `CHANGELOG.md` entry, commit, tag, and ship (subject to the detected mode and user confirmation).
+3. **Upstream-Only Short-Circuit:** If all approved `/learn` items live in the upstream shared plugin repo and zero project-local changes remain, ship the upstream PR and skip a no-op downstream `vX.Y.Z+1` patch release.
 
 ---
 

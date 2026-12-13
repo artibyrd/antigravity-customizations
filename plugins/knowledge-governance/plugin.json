@@ -1,7 +1,7 @@
 {
   "name": "knowledge-governance",
   "displayName": "Knowledge Governance",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Governs agent context economy with a 4-tier knowledge placement taxonomy (<800-token AGENTS.md), the Demotion Highway, the /learn Admission Gate, Invariant Challenger audits, Living Invariants vs. Historical ADRs, and 7-category session retrospectives.",
   "author": {
     "name": "Arthur Davis",

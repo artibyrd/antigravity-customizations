@@ -1,7 +1,7 @@
 {
   "name": "release-lifecycle",
   "displayName": "Release Lifecycle",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Guides a 4-phase delivery and continuous learning release cadence (Local QA, PR/Dev Probe, Mk1 Eyeball Sign-Off, Feature Release, /learn Retrospective, Lean Patch Release) with Self-Contained Graceful Preflight, CHANGELOG.md vs. ROADMAP.md symmetry, and Topological Multi-Repo PR Merge Order.",
   "author": {
     "name": "Arthur Davis",

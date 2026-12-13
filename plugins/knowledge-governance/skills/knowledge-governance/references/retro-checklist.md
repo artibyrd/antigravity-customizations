@@ -44,6 +44,17 @@ Present candidate improvements to the user **in order of severity** (highest imp
 
 ---
 
+## Upstream Plugin & Overlay Triage (Delivery Scope)
+
+Diagnostic category (*what* broke) and delivery scope (*where* the fix ships) are orthogonal. When the workspace uses installed shared plugins or `.agents/overrides/*.md` overlays, assign every finding a scope before writing edits:
+
+- **Upstream Shared Plugin Repo:** The fix improves a general workflow, skill rubric, hook guardrail, or validator for *any* repository and contains zero project-specific terms, domains, schemas, or local paths.
+- **Project-Local:** The fix depends on this repository's architecture, tests, domain skills, or `.agents/overrides/<skill>.md` policy.
+- **Split & Prune (Overlay Promotion):** Audit `.agents/overrides/*.md` for rules that have proven universally useful. Graduate the general mechanic upstream, keep only the project-specific delta in the overlay, and delete lines now covered upstream.
+- **Graceful fallback:** When the upstream plugin repository is not checked out or writable locally, emit its items under a copy-ready `## Upstream Candidates` section rather than blocking the local retrospective.
+
+---
+
 ## Implementation vs. Review Context Reminder
 
 - **Implementation agents** operate under maximum context pressure (exploring code, editing, debugging). Keep their always-on context (`AGENTS.md`) minimal and high-signal.

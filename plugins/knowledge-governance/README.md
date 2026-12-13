@@ -6,7 +6,7 @@ An Antigravity plugin that prevents `AGENTS.md` bloat and attention dilution by 
 
 - **4-Tier Knowledge Placement Taxonomy:** Routes rules cleanly across Tier 0 (`AGENTS.md`, <800-token hard ceiling with Class α/β/γ hierarchy), Tier 1 (on-demand subsystem skills), optional review-only Tier 1.5 (`CODING_STANDARDS.md`), Tier 2 (fast shift-left automated test gates & linters), and Tier 3 (`docs/` blueprints).
 - **The Demotion Highway:** *"If a machine can assert it deterministically in <0.3s, never waste prompt tokens on it."* Graduates mechanical rules out of `AGENTS.md` into deterministic tests and linters.
-- **`/learn` Admission Gate & Invariant Challenger:** Requires every candidate Tier 0 rule to pass *"Why not a test?"*, *"Why not a skill?"*, and token-budget (`<800`) checks, and provides `PRESERVE` / `DEMOTE` / `AMEND` / `NULLIFY` audit dispositions.
+- **`/learn` Admission Gate & Invariant Challenger:** Routes every candidate through **Gate 0 (Upstream Portability: Project-Local vs. Upstream Shared Plugin vs. Split/Overlay Promotion)** before checking *"Why not a test?"*, *"Why not a skill?"*, and token-budget (`<800`) gates, and provides `PRESERVE` / `DEMOTE` / `AMEND` / `NULLIFY` audit dispositions.
 - **Living Invariants vs. Historical ADRs:** Keeps mutable enforceable laws cleanly separated from immutable point-in-time architecture decision records.
 - **7-Category Session Retrospectives:** Audits finished sessions across `Navigation`, `Automated checks`, `Coding standards`, `Global AGENTS.md`, `Tool economy`, `No-ops`, and `Information access`, ranked by severity.
 
