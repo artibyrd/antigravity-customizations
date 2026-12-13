@@ -1,6 +1,6 @@
 # Agentic Pair Programming Protocol
 
-A practical, end-to-end guide to pairing with **Google Antigravity** using the **20 à la carte plugins** in [`antigravity-customizations`](../README.md) (**8 core lifecycle skills**, **2 always-on guardrail hook plugins**, and **10 situational skills**) alongside Antigravity's native slash commands (`/grill-me`, `/plan`, `/teamwork`, `/compact`, `/learn`).
+A practical, end-to-end guide to pairing with **Google Antigravity** using the **21 à la carte plugins** in [`antigravity-customizations`](../README.md) (**8 core lifecycle skills**, **2 always-on guardrail hook plugins**, and **11 situational skills**) alongside Antigravity's native slash commands (`/grill-me`, `/plan`, `/teamwork`, `/compact`, `/learn`).
 
 Every plugin is **standalone and optional**—if you omit a plugin at any stage, the remaining stages degrade cleanly without failing. Think of this document as the **reference choreography** showing how the pieces reinforce one another across a full feature lifecycle.
 
@@ -144,7 +144,7 @@ flowchart TD
 
 ## When to Use Situational Skills
 
-Reach for these **10 situational plugins** whenever a specific symptom appears—invoke any of them by naming the plugin in chat (or letting Antigravity auto-trigger it from your prompt).
+Reach for these **11 situational plugins** whenever a specific symptom appears—invoke any of them by naming the plugin in chat (or letting Antigravity auto-trigger it from your prompt).
 
 | Symptom / Trigger | Plugin | Where It Plugs In | How to Invoke & What It Does |
 | :--- | :--- | :--- | :--- |
@@ -158,6 +158,7 @@ Reach for these **10 situational plugins** whenever a specific symptom appears�
 | Authoring, auditing, or pruning a `SKILL.md`, `plugin.json`, `AGENTS.md`, or `hooks.json` | [`writing-for-agents`](../plugins/writing-for-agents/README.md) | **Stage 5** (or plugin authoring) | *"Audit this `SKILL.md` with `writing-for-agents`."* Applies prompt-craft levers (concise file pointers, high-signal trigger words, positive phrasing, pruning no-op instructions the model already follows by default) alongside Antigravity's exact manifest, YAML frontmatter (header metadata), root `hooks.json`, and `<800`-token rules. |
 | Uncertain UX flow or tricky state-machine logic that is faster to feel interactively than debate in prose | [`prototype`](../plugins/prototype/README.md) | **Stage 1** (during `/grill-me`) | *"Build a throwaway `prototype` to compare 3 layout options."* Creates a single-file HTML logic demo or toggleable UI variations via Antigravity Artifacts or `generative_ui` (Antigravity's interactive HTML widget renderer). |
 | Feature requires human-only provisioning, third-party dashboard clicks, CI secrets, or a one-off production switchover | [`wizard`](../plugins/wizard/README.md) | **Stage 3 or Stage 5** (ops handoff) | *"Generate a `wizard` script for provisioning these secrets."* Builds an interactive bash runbook (`[y/N]` confirm gates, silent `read -rs` secret prompts, safe idempotent owner-only `.env` updates, `gh` secret/variable writes with fallback, and a summary of remaining manual steps). |
+| Plan includes GPU-bound ML training/quantization, large embedding/FAISS clustering, batch open-weights LLM runs, headless 3D baking, or RL/Monte Carlo sweeps | [`colab-gpu`](../plugins/colab-gpu/README.md) | **Stage 2 or Stage 3** (offline GPU offload via `colab-mcp`) | *"Run this training or batch-inference job on Colab GPU with `colab-gpu`."* Enforces fit checks, 60-second browser pairing warnings, runtime probing, CPU/T4-first CCU cost hygiene before bursting to L4/A100/H100, ephemeral-VM export and Colab Secrets rules, and programmatic `runtime.unassign()` teardown. |
 
 ---
 
@@ -191,4 +192,4 @@ Reach for these **10 situational plugins** whenever a specific symptom appears�
 ## See Also
 
 * [Repository README & Quick Start](../README.md) — À la carte installation, Starter Pack, and invocation guide.
-* [Upstream Adaptations & Deviations](./upstream-adaptations-and-deviations.md) — Provenance matrix across all 20 plugins, architectural rationale, and upstream triage notes.
+* [Upstream Adaptations & Deviations](./upstream-adaptations-and-deviations.md) — Provenance matrix across all 21 plugins, architectural rationale, and upstream triage notes.

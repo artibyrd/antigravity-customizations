@@ -8,6 +8,7 @@ An Antigravity plugin that reviews your implementation plans before you write co
 - **Stop guessing effort tiers:** Know when `Gemini 4 Carbon (High)` or `Gemini 4 Neon (XHigh)` is actually worth it vs. when `Orchestrator (Neon)` or `Gemini 4 Hydrogen` is the smarter call.
 - **Prevent frontier over-engineering:** Automatically flags surgical or verbatim steps where heavy reasoning models tend to be *too* helpful and refactor out-of-scope code.
 - **Context-window slicing & explore-first discipline (v1.2.0):** Resolves factual questions from the codebase instead of asking the user, flags oversized monolithic phases (>~150k tokens) for vertical tracer-bullet slicing, and structures swarms around a task-graph frontier with sparse context pointers.
+- **Two-Gate Plan Protocol & optional GPU offload signal (v1.3.0):** Keeps plan approval and execution approval in separate turns (waits for plan approval before running, then stops with zero repo/git edits until execution is confirmed), and surfaces a concise cloud GPU offload callout only when a plan genuinely contains ML training, batch inference, FAISS clustering, headless 3D baking, or simulation-sweep phases.
 - **Right-size swarms (`/teamwork`):** Recommends single-agent vs. a 2-worker adversarial swarm vs. a parallel multi-worker swarm—complete with non-overlapping ownership, workspace modes (`share`/`inherit`), and a ready-to-paste launch prompt that pins per-worker models.
 - **Adapt to your subscription tier:** Supports three optimization profiles (`quality-first`, `balanced`, `quota-saver`) without hardcoding anyone's personal defaults.
 
@@ -25,6 +26,7 @@ Add a single line to your machine-local `~/.gemini/GEMINI.md` so you never have 
 
 ```markdown
 - Default `plan-model-advisor` profile: `quality-first`
+- **Two-Gate Plan Protocol (`plan-model-advisor`):** Keep plan approval and execution approval in separate turns. (1) Present draft `implementation_plan.md` alone—wait for approval before running `plan-model-advisor`. (2) Once the user approves the plan (applying any final feedback first), run `plan-model-advisor` on the finalized plan, present its **Model & Swarm Execution Brief**, and **stop with zero repo/git edits** until the user explicitly confirms execution or switches model/swarm settings.
 ```
 
 You can always override it in any prompt (e.g., *"Review this plan using the `balanced` profile"*).

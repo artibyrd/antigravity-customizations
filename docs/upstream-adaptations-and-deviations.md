@@ -10,42 +10,43 @@ This repository builds on and synthesizes ideas from two foundational open-sourc
 Both ecosystems converged independently on the same core conviction: **software engineering fundamentals matter more in the AI era, not less**. Where `mattpocock/skills` targets **Claude Code** as a single cohesive suite with an issue-tracker workflow, `antigravity-customizations` targets **Google Antigravity** as standalone, zero-config, à la carte plugins combined with operational governance patterns extracted from our own multi-repo projects.
 
 This document records:
-1. Exact provenance for every one of our **20 plugins**.
+1. Exact provenance for every one of our **21 plugins**.
 2. Principled reasoning for every **architectural and behavioral deviation**.
 3. Complete accounting of **all 39 skills** audited in `mattpocock/skills`, including the **26 skills intentionally excluded** and the specific nuances absorbed from them.
 
 ---
 
-## 1. Three Provenance Tiers (All 20 Plugins)
+## 1. Three Provenance Tiers (All 21 Plugins)
 
 Every plugin in [`plugins/`](../README.md#plugin-catalog) carries one of three explicit classifications, sorted below by tier:
 
-* **`Original`** (6 plugins) — Authored natively for Google Antigravity from our own engineering and governance workflows.
+* **`Original`** (7 plugins) — Authored natively for Google Antigravity from our own engineering and governance workflows.
 * **`Combined (Original + mattpocock/skills)`** (9 plugins) — Synthesizes upstream concepts from `mattpocock/skills` (and `humanlayer/show-me` for `pr-brief`) with our own Antigravity architecture, hooks, or governance rules.
 * **`Adapted (mattpocock/skills)`** (5 plugins) — Directly translated from `mattpocock/skills` (MIT) to Antigravity's native conventions while preserving the core upstream workflow.
 
 | # | Plugin | Provenance Tier | Upstream Source Skill(s) & Synthesis Summary |
 | :--- | :--- | :--- | :--- |
 | 1 | [`bootstrap-approvals`](../plugins/bootstrap-approvals/README.md) | `Original` | Native Antigravity IDE permission priming: runs discrete top-level `run_command` reads (required because Antigravity's approval cache ignores commands hidden inside helper scripts) while banning mutating *"Spicy Prefixes"* (like `git reset` or `rm`). |
-| 2 | [`fresh-reader`](../plugins/fresh-reader/README.md) | `Original` | Multi-level cold-start documentation reviewer (`vibe-coder`, `junior-engineer`, `senior-engineer`, `domain-expert`) using a top-down cascade sieve, 100%-addressed persona-scoped triage (`ACCEPT` / `LINK` / `WON'T DO`), and natural zero-edit convergence. |
-| 3 | [`reality-check-audit`](../plugins/reality-check-audit/README.md) | `Original` | Cross-model adversarial "Outsider's Honest Assessment" (`Good → Concerning → Aspirational vs. Real → Remediation Plans`). |
-| 4 | [`release-lifecycle`](../plugins/release-lifecycle/README.md) | `Original` | 4-phase delivery & continuous learning cadence, `CHANGELOG.md`/`ROADMAP.md` symmetry, graceful preflight, and Topological Multi-Repo PR Merge Order. |
-| 5 | [`repo-bootstrap`](../plugins/repo-bootstrap/README.md) | `Original` | Optional on-demand repository governance scaffolder (`AGENTS.md`, modular safe/gated `Justfile`, `GLOSSARY.md`, `docs/adr/`, automated governance test skeleton). |
-| 6 | [`workspace-hygiene-hooks`](../plugins/workspace-hygiene-hooks/README.md) | `Original` | Native plugin-root `hooks.json` (`PostToolUse` workspace-confined auto-formatter + `Stop` stray-file hygiene check with infinite-loop guards). |
-| 7 | [`architecture-review`](../plugins/architecture-review/README.md) | `Combined (Original + mattpocock/skills)` | `skills/engineering/codebase-design` + `skills/engineering/improve-codebase-architecture` (Deep Modules, Design-It-Twice, hotspot survey) + Original ~500 LOC internal decomposition harmony & optional stack-conditional guardrails. |
-| 8 | [`artifact-governance`](../plugins/artifact-governance/README.md) | `Combined (Original + mattpocock/skills)` | Original Living vs. Historical Document lifecycle, append-only plan ledgers, and clean scratch-script isolation + primary-source cited Markdown research note habit from `skills/engineering/research`. |
-| 9 | [`code-review`](../plugins/code-review/README.md) | `Combined (Original + mattpocock/skills)` | `skills/engineering/code-review` (parallel fresh subagents, Standards + 12 Fowler Smells vs. Spec) + Original Reality-Check / Zero-Mock lens & dedicated **Axis 3 — Security**. |
-| 10 | [`git-guardrails`](../plugins/git-guardrails/README.md) | `Combined (Original + mattpocock/skills)` | Original native Antigravity `hooks.json` `PreToolUse` guard & stdlib Python POSIX/git parser + destructive-git blocklist inspired by `skills/misc/git-guardrails-claude-code`. |
-| 11 | [`knowledge-governance`](../plugins/knowledge-governance/README.md) | `Combined (Original + mattpocock/skills)` | Original 4-Tier Knowledge Taxonomy, Demotion Highway, `/learn` Admission Gate, and periodic Invariant Challenger audit + Matt's `skills/engineering/retro` (7 diagnostic categories & review-only `CODING_STANDARDS.md`). |
-| 12 | [`plan-model-advisor`](../plugins/plan-model-advisor/README.md) | `Combined (Original + mattpocock/skills)` | Original model/effort/swarm advisor; absorbs explore-first, ~150k-token context slicing, task-graph frontier (unblocked parallel tasks), and sparse pointer concepts inspired by `implement-spec`, `to-tickets`, and `grilling`. |
-| 13 | [`pr-brief`](../plugins/pr-brief/README.md) | `Combined (Original + mattpocock/skills)` | `skills/engineering/pr` + **[Dex Horthy / Humanlayer (`show-me`)](https://github.com/humanlayer/humanlayer)** visual menu + Original Mk1 Eyeball *(human visual inspection)* walkthrough checklist & `<REDACTED>` probe hygiene. |
-| 14 | [`tdd`](../plugins/tdd/README.md) | `Combined (Original + mattpocock/skills)` | `skills/engineering/tdd` (vertical-slice seam TDD + bundled `tests.md` / `mocking.md` references) + Original 2-phase Planning/Execution split, Hermetic Testing Boundary & ban on test-file helper stand-ins. |
-| 15 | [`writing-for-agents`](../plugins/writing-for-agents/README.md) | `Combined (Original + mattpocock/skills)` | `skills/productivity/writing-for-agents` (prompt-craft levers) + Original Antigravity `plugin.json`/`SKILL.md`/`hooks.json` mechanics and `<800`-token `AGENTS.md` ceiling. |
-| 16 | [`diagnosing-bugs`](../plugins/diagnosing-bugs/README.md) | `Adapted (mattpocock/skills)` | `skills/engineering/diagnosing-bugs` (6-phase red-capable feedback loop, `[DEBUG-xxxx]` probes, `<REDACTED>` hygiene, human-in-the-loop helper script). |
-| 17 | [`domain-modeling`](../plugins/domain-modeling/README.md) | `Adapted (mattpocock/skills)` | `skills/engineering/domain-modeling` (on-demand `GLOSSARY.md` + 3-criteria Historical ADR gate), paired with native `/grill-me` and living-invariant distinction. |
-| 18 | [`prototype`](../plugins/prototype/README.md) | `Adapted (mattpocock/skills)` | `skills/engineering/prototype` adapted for Antigravity Artifacts / `generative_ui` instead of OS browser launches. |
-| 19 | [`session-handoff`](../plugins/session-handoff/README.md) | `Adapted (mattpocock/skills)` | `skills/productivity/handoff` tailored for Antigravity ↔ cross-model (e.g., Gemini → Claude) and fresh-session artifact handoffs. |
-| 20 | [`wizard`](../plugins/wizard/README.md) | `Adapted (mattpocock/skills)` | `skills/engineering/wizard` (interactive bash runbook generator for human-only ops, with `read -rs` secret hygiene). |
+| 2 | [`colab-gpu`](../plugins/colab-gpu/README.md) | `Original` | Disciplined workflow for offloading GPU-bound ML training, TFLM quantization, FAISS clustering, batch open-weights LLM runs, headless 3D baking, and simulation sweeps to Google Colab via `colab-mcp`, with CPU/T4-first CCU cost hygiene and programmatic `runtime.unassign()` teardown. |
+| 3 | [`fresh-reader`](../plugins/fresh-reader/README.md) | `Original` | Multi-level cold-start documentation reviewer (`vibe-coder`, `junior-engineer`, `senior-engineer`, `domain-expert`) using a top-down cascade sieve, 100%-addressed persona-scoped triage (`ACCEPT` / `LINK` / `WON'T DO`), and natural zero-edit convergence. |
+| 4 | [`reality-check-audit`](../plugins/reality-check-audit/README.md) | `Original` | Cross-model adversarial "Outsider's Honest Assessment" (`Good → Concerning → Aspirational vs. Real → Remediation Plans`). |
+| 5 | [`release-lifecycle`](../plugins/release-lifecycle/README.md) | `Original` | 4-phase delivery & continuous learning cadence, `CHANGELOG.md`/`ROADMAP.md` symmetry, graceful preflight, and Topological Multi-Repo PR Merge Order. |
+| 6 | [`repo-bootstrap`](../plugins/repo-bootstrap/README.md) | `Original` | Optional on-demand repository governance scaffolder (`AGENTS.md`, modular safe/gated `Justfile`, `GLOSSARY.md`, `docs/adr/`, automated governance test skeleton). |
+| 7 | [`workspace-hygiene-hooks`](../plugins/workspace-hygiene-hooks/README.md) | `Original` | Native plugin-root `hooks.json` (`PostToolUse` workspace-confined auto-formatter + `Stop` stray-file hygiene check with infinite-loop guards). |
+| 8 | [`architecture-review`](../plugins/architecture-review/README.md) | `Combined (Original + mattpocock/skills)` | `skills/engineering/codebase-design` + `skills/engineering/improve-codebase-architecture` (Deep Modules, Design-It-Twice, hotspot survey) + Original ~500 LOC internal decomposition harmony & optional stack-conditional guardrails. |
+| 9 | [`artifact-governance`](../plugins/artifact-governance/README.md) | `Combined (Original + mattpocock/skills)` | Original Living vs. Historical Document lifecycle, append-only plan ledgers, and clean scratch-script isolation + primary-source cited Markdown research note habit from `skills/engineering/research`. |
+| 10 | [`code-review`](../plugins/code-review/README.md) | `Combined (Original + mattpocock/skills)` | `skills/engineering/code-review` (parallel fresh subagents, Standards + 12 Fowler Smells vs. Spec) + Original Reality-Check / Zero-Mock lens & dedicated **Axis 3 — Security**. |
+| 11 | [`git-guardrails`](../plugins/git-guardrails/README.md) | `Combined (Original + mattpocock/skills)` | Original native Antigravity `hooks.json` `PreToolUse` guard & stdlib Python POSIX/git parser + destructive-git blocklist inspired by `skills/misc/git-guardrails-claude-code`. |
+| 12 | [`knowledge-governance`](../plugins/knowledge-governance/README.md) | `Combined (Original + mattpocock/skills)` | Original 4-Tier Knowledge Taxonomy, Demotion Highway, `/learn` Admission Gate, and periodic Invariant Challenger audit + Matt's `skills/engineering/retro` (7 diagnostic categories & review-only `CODING_STANDARDS.md`). |
+| 13 | [`plan-model-advisor`](../plugins/plan-model-advisor/README.md) | `Combined (Original + mattpocock/skills)` | Original model/effort/swarm advisor (with Two-Gate Plan Protocol and optional Compute & Accelerator Offload callout); absorbs explore-first, ~150k-token context slicing, task-graph frontier (unblocked parallel tasks), and sparse pointer concepts inspired by `implement-spec`, `to-tickets`, and `grilling`. |
+| 14 | [`pr-brief`](../plugins/pr-brief/README.md) | `Combined (Original + mattpocock/skills)` | `skills/engineering/pr` + **[Dex Horthy / Humanlayer (`show-me`)](https://github.com/humanlayer/humanlayer)** visual menu + Original Mk1 Eyeball *(human visual inspection)* walkthrough checklist & `<REDACTED>` probe hygiene. |
+| 15 | [`tdd`](../plugins/tdd/README.md) | `Combined (Original + mattpocock/skills)` | `skills/engineering/tdd` (vertical-slice seam TDD + bundled `tests.md` / `mocking.md` references) + Original 2-phase Planning/Execution split, Hermetic Testing Boundary & ban on test-file helper stand-ins. |
+| 16 | [`writing-for-agents`](../plugins/writing-for-agents/README.md) | `Combined (Original + mattpocock/skills)` | `skills/productivity/writing-for-agents` (prompt-craft levers) + Original Antigravity `plugin.json`/`SKILL.md`/`hooks.json` mechanics and `<800`-token `AGENTS.md` ceiling. |
+| 17 | [`diagnosing-bugs`](../plugins/diagnosing-bugs/README.md) | `Adapted (mattpocock/skills)` | `skills/engineering/diagnosing-bugs` (6-phase red-capable feedback loop, `[DEBUG-xxxx]` probes, `<REDACTED>` hygiene, human-in-the-loop helper script). |
+| 18 | [`domain-modeling`](../plugins/domain-modeling/README.md) | `Adapted (mattpocock/skills)` | `skills/engineering/domain-modeling` (on-demand `GLOSSARY.md` + 3-criteria Historical ADR gate), paired with native `/grill-me` and living-invariant distinction. |
+| 19 | [`prototype`](../plugins/prototype/README.md) | `Adapted (mattpocock/skills)` | `skills/engineering/prototype` adapted for Antigravity Artifacts / `generative_ui` instead of OS browser launches. |
+| 20 | [`session-handoff`](../plugins/session-handoff/README.md) | `Adapted (mattpocock/skills)` | `skills/productivity/handoff` tailored for Antigravity ↔ cross-model (e.g., Gemini → Claude) and fresh-session artifact handoffs. |
+| 21 | [`wizard`](../plugins/wizard/README.md) | `Adapted (mattpocock/skills)` | `skills/engineering/wizard` (interactive bash runbook generator for human-only ops, with `read -rs` secret hygiene). |
 
 ---
 
@@ -138,7 +139,7 @@ We audited all **39 skills** in `mattpocock/skills` (as of `2026-11-22`: 27 publ
 
 * **13 upstream skills** directly underpin **12 plugins** in Section 1 (`architecture-review` merges 2 upstream skills: `codebase-design` + `improve-codebase-architecture`; the other 11 map 1-to-1: `diagnosing-bugs`, `tdd`, `code-review`, `git-guardrails-claude-code`, `retro`, `writing-for-agents`, `pr`, `handoff`, `domain-modeling`, `prototype`, `wizard`).
 * **26 upstream skills** were **excluded as standalone plugins**, grouped below—4 of which contributed targeted workflow nuances absorbed into **`plan-model-advisor`** (`grilling`, `implement-spec`, `to-tickets`) and **`artifact-governance`** (`research`), accounting for our remaining 2 `Combined` plugins (with `grilling`'s explore-first habit also reflected in `writing-for-agents` and `domain-modeling`).
-* **Total accounted for:** `13 + 26 = 39 / 39` upstream skills, and `6 Original + 9 Combined + 5 Adapted = 20 / 20` plugins.
+* **Total accounted for:** `13 + 26 = 39 / 39` upstream skills, and `7 Original + 9 Combined + 5 Adapted = 21 / 21` plugins.
 
 ### 3.1 Subsumed by Native Antigravity (10 Skills)
 
@@ -190,5 +191,5 @@ We audited all **39 skills** in `mattpocock/skills` (as of `2026-11-22`: 27 publ
 
 ## See Also
 
-* [Agentic Pair Programming Protocol](./agentic-pair-programming-protocol.md) — How all 20 plugins and native Antigravity commands chain together end to end.
+* [Agentic Pair Programming Protocol](./agentic-pair-programming-protocol.md) — How all 21 plugins and native Antigravity commands chain together end to end.
 * [Repository README](../README.md) — Full Plugin Catalog, Quick Start, and MIT License attribution.
