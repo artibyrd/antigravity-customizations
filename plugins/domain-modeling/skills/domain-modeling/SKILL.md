@@ -70,8 +70,13 @@ When the user uses a term that conflicts with `GLOSSARY.md`, call it out immedia
 ### Sharpen Fuzzy Language
 When the user uses overloaded or vague words, propose a canonical term and capture rejected synonyms under `_Avoid_`: *"You're saying 'account'—do you mean the Customer or the User? Those are different concepts."*
 
+Also run an **External "False Friend" Check** against everyday or industry meanings that mislead newcomers or invert expectations—such as monetary words (e.g., *"bounty"*) used for unpaid work, inverted-polarity score names, or tier labels (e.g., *"free"*) that do not cap paid credentials. Choose an unambiguous canonical term and list the false friend under `_Avoid_`.
+
 ### Stress-Test with Concrete Scenarios
 Probe domain boundaries by inventing sharp edge cases that force crisp definitions (e.g., partial refunds, split shipments, revoked memberships, re-opened records).
+
+### Escalate Repeated Documentation Friction (`fresh-reader` → `domain-modeling`)
+When repeated novice or junior documentation reviews (`fresh-reader`) flag the same term across multiple documents, treat it as a **domain-model smell** (an uncodified concept, false friend, or overloaded term). Resolve the canonical term and its `_Avoid_` synonyms in `GLOSSARY.md` once instead of repeating inline disclaimers across every document.
 
 ### Update `GLOSSARY.md` Inline (Zero Implementation Details)
 The moment a term is resolved, update `GLOSSARY.md` right there—do not batch terms up for the end of the session. Follow [references/glossary-format.md](./references/glossary-format.md).
