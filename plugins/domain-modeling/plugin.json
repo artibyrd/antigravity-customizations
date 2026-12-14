@@ -1,7 +1,7 @@
 {
   "name": "domain-modeling",
   "displayName": "Domain Modeling",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Actively sharpens a project's ubiquitous language and architectural boundaries with lazy inline GLOSSARY.md (and multi-context GLOSSARY-MAP.md) maintenance, a 3-criteria Historical ADR gate separated from Living Invariants, and an explore-first habit designed to pair with Antigravity's native /grill-me.",
   "author": {
     "name": "Arthur Davis",

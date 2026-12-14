@@ -26,7 +26,7 @@ _Avoid_: Client, buyer, account
 
 - **Be opinionated:** When multiple words compete for the same concept, choose the clearest canonical term and list rejected synonyms under `_Avoid_`.
 - **Keep definitions tight:** One or two sentences max. Define what the concept **is**, not how it is implemented.
-- **Zero implementation details:** Never include table schemas, HTTP routes, class/function names, library choices, or scratchpad notes.
+- **Zero implementation details (separate standards from libraries):** Never include table schemas, HTTP routes, class/function names, library choices, or scratchpad notes. Keep external standards or protocols users interact with distinct from the internal frameworks/libraries that implement them—if an implementation library leaks into user-facing prose, record it under `_Avoid_` so newcomers do not mistake an internal dependency for a required client tool.
 - **Domain-specific terms only:** Exclude general programming concepts (timeouts, retries, error types, adapters, utilities) even if the codebase uses them everywhere. Before adding a term, ask: *is this unique to this domain context, or a general software term?* Only add the former.
 - **Group naturally:** Keep a flat list for cohesive small domains; introduce subheadings only when clear clusters emerge.
 
