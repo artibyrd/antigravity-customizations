@@ -81,7 +81,7 @@ Present a concise, scannable brief using this structure:
    - If **Recommended**:
      - **Coordinator Model**, **Sequencing Gate** (prerequisite contracts/phases that must land first), and **Ready Frontier** (which slices can run concurrently right away).
      - **Worker Roster Table**: `Worker Name` | `Owns (No Overlap)` | `Workspace` | `Model & Effort` | `Role`
-     - **Ready-to-Paste Launch Prompt**: A concise 1–2 sentence instruction the user can paste into `/teamwork` enforcing the exact worker split, workspace isolation, per-worker model pinning, and sparse context pointers (referencing plan/doc paths rather than pasting long prose).
+     - **Ready-to-Paste Launch Prompt**: A concise instruction the user can paste into `/teamwork` enforcing the exact worker split, workspace isolation, per-worker model pinning, sparse context pointers, and QA-gated sequencing (noting any host pre-flight steps—branch creation, new package installs—to run in the parent session first, with git commits/PR creation left to the parent session).
 7. **Cloud GPU Offload** *(conditional — include ONLY when Step 2 flags genuine GPU/batch-compute phases; omit this section completely on standard CPU/web plans)* — 1–2 lines naming the specific offloadable phase(s) and noting cloud GPU execution options (such as `colab-mcp` / a Colab GPU workflow skill if available).
 
 ---
