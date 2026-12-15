@@ -71,6 +71,7 @@ Swarms are **quota-heavy** and introduce coordination overhead; use them only wh
 
 ### Swarm Guardrails
 - **Zero File Overlap:** Never assign two concurrent authors to the same file. Split by repo, subsystem, or interface boundary. *(If `workspace: "share"` is unsupported by the repository's VCS environment, fall back to `inherit` while strictly enforcing disjoint directory ownership.)*
+- **Host Pre-Flight Before Launch:** Complete sandbox-blocked host steps (cutting the feature branch and installing any new network-fetched dependencies) in the parent session *before* invoking `/teamwork`. Gate swarm sequencing phases on passing local QA/tests rather than `git commit` inside subagents (where `.git/` is mounted read-only), leaving commits, pushes, and PR creation to the parent session once verification passes.
 - **Prerequisites First:** Shared schemas, core domain models, and interface contracts must land before parallel workers fan out.
 - **Context-Window Slicing & Sparse Briefs:** Size each worker's assignment to a bite-sized vertical slice (~150k-token working budget) drawn from the ready task-graph frontier, and pass sparse context pointers (plan paths, file paths, commit SHAs, ADRs) instead of pasting long prose into briefs.
 - **Explicit Model Pinning:** Antigravity swarm coordinators default every worker to the coordinator's model unless the user explicitly specifies per-worker models—always provide a ready-to-paste launch instruction naming the exact model pins.
