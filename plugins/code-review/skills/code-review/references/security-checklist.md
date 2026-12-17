@@ -15,7 +15,7 @@ If the diff touches **only** documentation, comments, changelogs, or static pros
    - Client-side offline caches (IndexedDB/localStorage) in multi-user apps that fail to wipe domain records on sign-out or account switch.
 2. **Injection & Unsafe Sinks**
    - Shell/command injection (`shell=True`, unescaped interpolation, wrapper/heredoc/subshell bypasses in command guards), SQL/NoSQL injection, path traversal (`../` escaping intended root), template injection, or unsafe deserialization (`pickle`, `yaml.load`).
-   - Unsafe web/DOM sinks: interpolating untrusted or API-controlled fields into `.innerHTML`, `insertAdjacentHTML`, `document.write`, or inline `onclick="..."` handlers; unvalidated `<a href>` schemes (`javascript:`, `data:`) instead of `http:`/`https:` allowlists.
+   - Unsafe web/DOM sinks: interpolating untrusted or API-controlled fields into `.innerHTML`, `.outerHTML`, `insertAdjacentHTML`, `document.write`, D3/jQuery `.html(...)`, framework raw-HTML directives (`v-html`, `dangerouslySetInnerHTML`), or inline `onclick="..."` handlers; unvalidated `<a href>` schemes (`javascript:`, `data:`) instead of `http:`/`https:` allowlists.
 3. **SSRF & Untrusted Ingestion**
    - Outbound HTTP fetches of user-supplied URLs without blocking private/loopback/link-local/cloud-metadata IPs (`169.254.169.254`, `127.0.0.1`, `::1`, RFC 1918), enforcing redirect re-validation, response size caps, and timeouts.
    - Untrusted XML/HTML/archive parsing (XXE, zip bombs, unbounded recursion).
