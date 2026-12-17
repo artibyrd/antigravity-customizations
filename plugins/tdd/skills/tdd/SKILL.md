@@ -47,6 +47,7 @@ A **seam** is the public boundary where you observe behavior without reaching in
 
 Keep unit and seam tests **fast, deterministic, and offline**:
 - **Deterministic by construction:** Pin clocks, seed RNG, isolate temporary directories, and prefer real in-memory stores or local test databases over network services.
+- **Reset module singletons & mutable globals:** Scrubbing `os.environ` is not enough when config singletons load `.env` at import time or modules hold in-memory caches or rate-limit buckets; reset both live config singletons and shared mutable module state per test, and assert external client/provider factories resolve to offline/fake under unit runs.
 - **Zero internal mocking:** Never mock your own modules or internal collaborators. Exercise real local boundaries whenever they can run locally and deterministically.
 - **Boundary-only doubles:** Inject narrow, SDK-style adapters strictly at true external system boundaries (third-party HTTP APIs, payment/email providers, LLM endpoints, non-deterministic clocks). Never replace core domain logic under test with hardcoded synthetic stubs.
 

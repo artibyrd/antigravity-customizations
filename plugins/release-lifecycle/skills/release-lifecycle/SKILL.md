@@ -46,6 +46,7 @@ State the detected mode explicitly at the top of your release checklist. Never b
 1. **Local QA Gate:** Run the discovered local test, lint, and validation commands. All checks must pass with zero unexplained warnings.
 2. **Branch, PR & Dev Probe *(when remote/CI is configured)*:**
    - Push the feature branch (only with user confirmation) and open/update the PR.
+   - If the diff adds or renames a required runtime secret reference in a deploy workflow, verify the target environment has a populated secret version before relying on staging deploy, or proactively surface the exact operator provisioning command.
    - Verify CI checks are green. If the repo has a dev/staging deployment or live health probe, execute it and record the exact output.
 3. **Mk1 Eyeball Sign-Off *(Hard Human Gate)*:**
    Before pausing for review, emit or append `# Milestone M+1` to the session's `walkthrough.md` artifact (following `artifact-governance` lifecycle badges + append-only ledger rules and `pr-brief`'s visual-first human review surface: smallest clear visual, Before/After Evidence, Mk1 Eyeball Walkthrough checklist, and Merge Danger):
