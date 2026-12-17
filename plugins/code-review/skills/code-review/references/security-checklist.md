@@ -11,13 +11,13 @@ If the diff touches **only** documentation, comments, changelogs, or static pros
 
 1. **Auth, Authorization & Trust Boundaries**
    - Unauthenticated or under-authorized endpoints, missing tenant/object ownership checks (IDOR), or trusting caller-supplied identity/role/family/text fields that must be derived or fetched server-side.
-   - Fail-open guards where a parse error, empty value, or depth limit silently grants privilege or skips validation.
+   - Fail-open guards where a parse error, empty value, or depth limit silently grants privilege or skips validation, inverted boolean auth guards, or wildcard CORS (`*`) paired with `allow_credentials`.
    - Client-side offline caches (IndexedDB/localStorage) in multi-user apps that fail to wipe domain records on sign-out or account switch.
 2. **Injection & Unsafe Sinks**
    - Shell/command injection (`shell=True`, unescaped interpolation, wrapper/heredoc/subshell bypasses in command guards), SQL/NoSQL injection, path traversal (`../` escaping intended root), template injection, or unsafe deserialization (`pickle`, `yaml.load`).
    - Unsafe web/DOM sinks: interpolating untrusted or API-controlled fields into `.innerHTML`, `.outerHTML`, `insertAdjacentHTML`, `document.write`, D3/jQuery `.html(...)`, framework raw-HTML directives (`v-html`, `dangerouslySetInnerHTML`), or inline `onclick="..."` handlers; unvalidated `<a href>` schemes (`javascript:`, `data:`) instead of `http:`/`https:` allowlists.
 3. **SSRF & Untrusted Ingestion**
-   - Outbound HTTP fetches of user-supplied URLs without blocking private/loopback/link-local/cloud-metadata IPs (`169.254.169.254`, `127.0.0.1`, `::1`, RFC 1918), enforcing redirect re-validation, response size caps, and timeouts.
+   - Outbound HTTP fetches of user-supplied URLs without blocking private/loopback/link-local/cloud-metadata IPs (`169.254.169.254`, `127.0.0.1`, `::1`, RFC 1918), CGNAT (`100.64.0.0/10`) and IPv4-mapped IPv6 addresses, DNS-rebinding TOCTOU pinning, redirect re-validation, response size caps, and timeouts.
    - Untrusted XML/HTML/archive parsing (XXE, zip bombs, unbounded recursion).
 4. **Secrets & Cryptography**
    - Hardcoded API keys, tokens, private keys, or credentials committed in code, fixtures, or scripts; secrets logged or echoed into errors/artifacts without `<REDACTED>` scrubbing.
