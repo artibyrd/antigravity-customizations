@@ -67,4 +67,5 @@ Keep unit and seam tests **fast, deterministic, and offline**:
 - **Start from pre-agreed seams:** If `implementation_plan.md` already pins the approved seams and vertical slices from Phase A, confirm them briefly and enter red → green immediately (including inside `/teamwork` workers). If no seams were agreed during planning, complete Phase A with the user before writing the first test.
 - **Red before green:** Write one failing test first, run it to observe the expected failure, then write only enough production code to make it pass. Do not anticipate future tests or add speculative abstractions.
 - **One slice at a time:** One agreed seam, one behavior, one minimal implementation per cycle.
+- **Typecheck before slice handoff:** Before committing or handing off a green slice, run the repo's fast linter and static typechecker on touched modules so type errors never defer to final QA.
 - **Keep refactoring in the review stage:** Do not interleave speculative refactors into the red → green cycle—address structural cleanup during the dedicated review stage once behavior is locked green.
