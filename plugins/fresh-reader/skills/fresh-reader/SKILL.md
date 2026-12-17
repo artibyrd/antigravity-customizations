@@ -78,7 +78,7 @@ Edits made to resolve Pass $N$'s findings can accidentally introduce *new* confu
 2. **Advancing down the Top-Down Cascade:**
    - Once the active sieve converges, advance to the next persona in your Step 1 cascade plan (keeping only the documents whose target persona reaches that next sieve) and repeat Steps 2–4 until the **target persona** converges to zero-edit.
 3. **Final Accuracy Sanity Check:**
-   - When cascading down to `junior-engineer` or `vibe-coder`, if lower-sieve edits substantially rewrote technical claims (not just minor glosses/examples), run **one final `senior-engineer`** (or `domain-expert`) accuracy sanity check to confirm simplification did not introduce technical errors.
+   - When cascading down to `junior-engineer` or `vibe-coder`, if lower-sieve edits substantially rewrote technical claims (or if the doc makes concrete claims about CLI flags, defaults, UI controls, or auth requirements), run **one final `senior-engineer`** (or `domain-expert`) accuracy sanity check. Unlike the pure cold-start readability sieves in Step 2, explicitly authorize this final sanity-check reviewer to cross-check concrete behavioral claims against the live repository code (read-only) so simplification neither introduces technical errors nor preserves stale doc-vs-code drift.
 4. **Oscillation Tie-Breaker:**
    - If two passes oscillate on the same passage (fixing phrasing A causes a reader to flag phrasing B, and reverting re-flags A), stop immediately and present both variants to the user to pick their preference rather than thrashing.
 

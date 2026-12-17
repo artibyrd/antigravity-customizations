@@ -42,6 +42,7 @@ Explore organically for concrete friction rather than rigid checklists:
 - Where were pure helpers extracted solely for unit testing while real bugs hide in orchestration (lost **locality**)?
 - Where do tightly coupled modules leak internals across their **seams**?
 - Where does a file exceed **~500 LOC** and need *internal* subpackage decomposition behind a preserved deep external facade (without shattering its public interface into shallow wrappers)?
+- Where does a decomposition leave **module/package stem shadowing** (`foo.py` alongside `foo/`), trap re-exports, or **upward reach-backs** from subpackage internals into compatibility shims (`sys.modules` lookups or circular imports)?
 - Which hotspots are untested or awkward to test through their external interface?
 - When operational surfaces are in scope, where do `Justfile` groups, non-interactive flags, zero-mock boundaries, safe DOM construction, Playwright verification, or dense spec tables violate [references/operational-guardrails.md](./references/operational-guardrails.md)?
 

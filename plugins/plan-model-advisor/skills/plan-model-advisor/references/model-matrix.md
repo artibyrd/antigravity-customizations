@@ -51,7 +51,7 @@ Exact live model IDs reflected in this matrix (used by Step 0 to detect newly re
 | **Multi-File Feature + Test Loops** | `Gemini 4 Neon (High)` | `Orchestrator (Neon)` | `Gemini 4 Hydrogen (High)` (or `Orchestrator (Neon)` if complex) |
 | **Large Mechanical Test-Gated Sweep** | `Orchestrator (Carbon)` or `Orchestrator (Neon)` | `Orchestrator (Neon)` | `Gemini 4 Hydrogen (Medium/High)` |
 | **Surgical Patch / Verbatim Docs / Config** | `Gemini 4 Neon (Medium)` or `Hydrogen (High)` | `Gemini 4 Hydrogen (High)` | `Gemini 4 Hydrogen (Medium)` |
-| **Pre-PR Adversarial Security Audit** | Fresh `Claude Opus 5.5 (High)` | Fresh `Claude Opus 5.5 (High)` (high-risk diffs only) | Targeted self-audit checklist (or `Neon High` on critical auth files) |
+| **Pre-PR Adversarial Security / 3-Axis Audit** | Fresh `Claude Opus 5.5 (High)` *(fallback when on 429 cooldown: `Carbon High` for Standards + `Hydrogen High` for Spec/Security/doc-fact verification)* | Fresh `Claude Opus 5.5 (High)` *(high-risk diffs only; or `Carbon High` + `Hydrogen High`)* | Targeted self-audit checklist (or `Hydrogen High` / `Neon High` on critical auth files) |
 
 ---
 
