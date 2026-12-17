@@ -37,6 +37,10 @@ Agent runs and CI pipelines stall indefinitely when child processes block waitin
   1. Surface the authentic state explicitly (`NO DATA`, `UNAVAILABLE`, `STANDALONE`, or `PENDING`).
   2. Render a clear empty-state card or status message explaining *why* data is absent and *how* to remediate or connect it.
   3. Lock or disable downstream actions (such as badge/credential export or submit controls) whenever prerequisites are unmet.
+- **Validate-Before-Write Batches & Reversible Bulk Actions:**
+  - In multi-record mutations (delete/tombstone + insert), validate *every* incoming record before executing the first destructive write so partial failures never leave orphan deletes.
+  - In preview-and-apply replacement UIs, scope deletions strictly to existing records affected by the user's checked selections and disable submission when nothing is selected.
+  - Pair bulk-seeding or template-stamping actions with an explicit, confirmed **Clear / Reset** affordance so users can undo a wrong bulk selection in one step instead of deleting items manually.
 
 ---
 
