@@ -83,3 +83,5 @@ test("calculateTotal sums line items", () => {
 ### 3. Non-Hermetic / Flaky Tests
 
 Tests that depend on live internet calls, wall-clock `Date.now()`, unseeded randomness, or shared mutable directories fail intermittently and poison the TDD loop. Always inject clocks/RNG, isolate temp paths, and run against real in-memory or local seams.
+
+When testing UI components backed by async persistence (IndexedDB, SQLite, async stores) or portaled dialogs, assert post-action state, emitted events, and dialog open/close transitions inside `waitFor(...)` rather than after a single microtask flush—single-tick assertions often pass in isolation and flake under parallel test runner load.
