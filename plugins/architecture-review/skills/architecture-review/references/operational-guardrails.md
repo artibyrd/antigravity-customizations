@@ -45,8 +45,12 @@ Agent runs and CI pipelines stall indefinitely when child processes block waitin
 For any client-side UI rendering API responses, query parameters, markdown metadata, or user-supplied values:
 
 - **Construct DOM programmatically:** Build elements with `document.createElement(...)`, assign text via `.textContent` (never HTML parsing), set attributes explicitly via `setAttribute(...)`, and bind behaviour via `addEventListener(...)`.
-- **Prohibited sinks for external/dynamic data:** Never interpolate API or user data into `.innerHTML`, `.outerHTML`, `insertAdjacentHTML(...)`, `document.write(...)`, or inline event attributes (`onclick="..."`, `onerror="..."`).
+- **Prohibited sinks for external/dynamic data:** Never interpolate API or user data into `.innerHTML`, `.outerHTML`, `insertAdjacentHTML(...)`, `document.write(...)`, D3/jQuery `.html(...)`, framework raw-HTML directives (`v-html`, `dangerouslySetInnerHTML`), or inline event attributes (`onclick="..."`, `onerror="..."`).
 - **Allowlisted URLs:** Before assigning dynamic `href` or `src` attributes, validate the parsed URL scheme against an explicit allowlist (`http:` and `https:`, plus vetted root-relative `/` paths where appropriate) to block `javascript:` and `data:` injection.
+- **Imperative SVG / Interactive Chart Hygiene:**
+  - **Preserve tap targets across pointer gestures:** Never tear down and rebuild interactive nodes inside `pointerup` when movement stayed below the drag threshold—detaching the target between `pointerup` and native `click` silently breaks taps in real browsers. Cover full `pointerdown → pointermove → pointerup → click` flows in tests.
+  - **Restore keyboard focus across redraws:** Capture `document.activeElement` (by stable identifier) before full SVG/DOM redraws and restore focus (`preventScroll: true`) afterward so keyboard users are not dropped to `<body>`.
+  - **Scale proportionally & assert spatial orientation:** Size chart geometry proportionally to container bounds rather than hard pixel ceilings, and lock critical spatial orientations (e.g., cardinal axis positions) with coordinate assertions in unit tests.
 
 ---
 
