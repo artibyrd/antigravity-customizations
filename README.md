@@ -297,7 +297,7 @@ Plugins in this repository avoid baking in personal machine paths, account tiers
 Built-in `plan-model-advisor` profiles (specific model names below are Antigravity's current catalog models and auto-refresh before each review):
 * **`quality-first`** — Unconstrained / Ultra tier (top standalone models, cross-family reviews using two different AI families like Claude ↔ Gemini to catch blind spots, and multi-agent `/teamwork` swarms).
 * **`balanced`** *(built-in default if unset in `GEMINI.md`)* — Pro / quota-aware daily driver (orchestrated fast models like `Orchestrator (Neon)` & `Orchestrator (Carbon)` for build/test loops, top standalone models for planning & security paths).
-* **`quota-saver`** — Free tier / tight limits / speed (lightweight fast model like `Gemini 4 Hydrogen`, skips multi-agent swarms).
+* **`quota-saver`** — Free tier / tight limits / speed (lightweight fast model like `Gemini Helium`, skips multi-agent swarms).
 
 ---
 
