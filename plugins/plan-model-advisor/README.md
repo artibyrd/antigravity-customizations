@@ -1,11 +1,11 @@
 # Plan Model Advisor
 
-An Antigravity plugin that reviews your implementation plans before you write code and produces a concise **Model & Swarm Execution Brief**—matching each phase to the right Gemini 4 / Claude model, thinking effort level, scope guardrail, cross-family review pass, and `/teamwork` swarm configuration.
+An Antigravity plugin that reviews your implementation plans before you write code and produces a concise **Model & Swarm Execution Brief**—matching each phase to the right Gemini / Claude model, thinking effort level, scope guardrail, cross-family review pass, and `/teamwork` swarm configuration.
 
 ## Why Use It?
 
 - **Self-updating model catalog:** Runs a read-only preflight check against Antigravity's live model list before scoring your plan—if new models or effort tiers have launched (or older ones were retired), it researches the changes and refreshes `references/model-matrix.md` automatically before making recommendations.
-- **Stop guessing effort tiers:** Know when `Gemini 4 Carbon (High)` or `Gemini 4 Neon (XHigh)` is actually worth it vs. when `Orchestrator (Neon)` or `Gemini 4 Hydrogen` is the smarter call.
+- **Stop guessing effort tiers:** Know when `Gemini Carbon (High)` or `Gemini Neon (XHigh)` is actually worth it vs. when `Orchestrator (Neon)` or `Gemini Helium` is the smarter call.
 - **Prevent frontier over-engineering:** Automatically flags surgical or verbatim steps where heavy reasoning models tend to be *too* helpful and refactor out-of-scope code.
 - **Context-window slicing & explore-first discipline (v1.2.0):** Resolves factual questions from the codebase instead of asking the user, flags oversized monolithic phases (>~150k tokens) for vertical tracer-bullet slicing, and structures swarms around a task-graph frontier with sparse context pointers.
 - **Two-Gate Plan Protocol & optional GPU offload signal (v1.3.0):** Keeps plan approval and execution approval in separate turns (waits for plan approval before running, then stops with zero repo/git edits until execution is confirmed), and surfaces a concise cloud GPU offload callout only when a plan genuinely contains model training, batch inference, large-scale embeddings/clustering, headless rendering, or parallel simulation phases.
@@ -16,9 +16,9 @@ An Antigravity plugin that reviews your implementation plans before you write co
 
 | Profile | Intended For | Strategy |
 | :--- | :--- | :--- |
-| **`quality-first`** | Ultra / unconstrained quota | Standalone frontier models (`Carbon High`, `Neon High/XHigh`), skips Orchestrator on logic-heavy work, fresh-session `Claude Opus 5.5 (High)` audits, adversarial & parallel swarms. |
-| **`balanced`** *(default)* | Pro / quota-aware daily driver | `Orchestrator (Neon)` / `Orchestrator (Carbon)` for multi-file loops, standalone frontier models for planning & security-critical logic, `Hydrogen` for docs/chores. |
-| **`quota-saver`** | Free tier / tight limits / speed | `Gemini 4 Hydrogen (Medium/High/XHigh)` primary driver, `Orchestrator (Neon)` only on complex plans, skips swarms. |
+| **`quality-first`** | Ultra / unconstrained quota | Standalone frontier models (`Gemini Carbon High`, `Gemini Neon High/XHigh`), skips Orchestrator on logic-heavy work, fresh-session `Claude Opus 5.5 (High)` audits, adversarial & parallel swarms. |
+| **`balanced`** *(default)* | Pro / quota-aware daily driver | `Orchestrator (Neon)` / `Orchestrator (Carbon)` for multi-file loops, standalone frontier models for planning & security-critical logic, `Gemini Helium` for docs/chores. |
+| **`quota-saver`** | Free tier / tight limits / speed | `Gemini Helium (Medium/High/XHigh)` primary driver, `Orchestrator (Neon)` only on complex plans, skips swarms. |
 
 ### Setting Your Personal Default
 
@@ -48,4 +48,4 @@ All model IDs, benchmark notes, and swarm patterns live in [`skills/plan-model-a
 - **Provenance:** `Combined (Original + mattpocock/skills)` *(Original Antigravity plugin, enhanced in v1.2.0 with workflow concepts from [`mattpocock/skills`](https://github.com/mattpocock/skills))*
 - **Upstream Credit:** Concepts for explore-first fact gathering, vertical tracer-bullet context slicing, task-graph frontiers, and sparse context pointers are adapted from **Matt Pocock** ([`mattpocock/skills`](https://github.com/mattpocock/skills): `skills/engineering/implement-spec`, `skills/engineering/to-tickets`, and `skills/productivity/grilling`), MIT License, Copyright (c) 2026 Matt Pocock.
 - **Antigravity Adaptations:** Translated Claude Code subagent/worktree/tracker-ticket concepts onto Antigravity's native `swarm` (`/teamwork`) workspace modes (`inherit`, `share`, `branch`), live model catalog preflight (`swarm{action:"models", all:true}`), and standalone `SKILL.md` / `references/model-matrix.md` progressive disclosure with zero issue-tracker or cross-plugin dependencies.
-- **Original Additions & Synthesis:** The core plugin—including optimization profiles (`quality-first`, `balanced`, `quota-saver`), the live self-updating Gemini 4 / Claude model matrix, risk-dimension scoring, Orchestrator safety guardrails, over-engineering watchouts, and per-worker model-pinned launch prompts—is original to this repository.
+- **Original Additions & Synthesis:** The core plugin—including optimization profiles (`quality-first`, `balanced`, `quota-saver`), the live self-updating Gemini / Claude model matrix, risk-dimension scoring, Orchestrator safety guardrails, over-engineering watchouts, and per-worker model-pinned launch prompts—is original to this repository.
