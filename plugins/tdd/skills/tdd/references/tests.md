@@ -85,3 +85,7 @@ test("calculateTotal sums line items", () => {
 Tests that depend on live internet calls, wall-clock `Date.now()`, unseeded randomness, or shared mutable directories fail intermittently and poison the TDD loop. Always inject clocks/RNG, isolate temp paths, and run against real in-memory or local seams.
 
 When testing UI components backed by async persistence (IndexedDB, SQLite, async stores) or portaled dialogs, assert post-action state, emitted events, and dialog open/close transitions inside `waitFor(...)` rather than after a single microtask flush—single-tick assertions often pass in isolation and flake under parallel test runner load.
+
+### 4. UI Seam Bypass (`page.evaluate` Direct Calls)
+
+Browser tests that call `window.verifyReport()` or internal event handlers directly via `page.evaluate(...)` prove only that the helper works in isolation—not that the live UI ever triggers it. Drive the real user interaction (click the card/button, fill and submit the form) and assert on the rendered DOM so unwired listeners and hardcoded decoy labels fail immediately.
