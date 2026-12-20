@@ -52,6 +52,7 @@ Keep unit and seam tests **fast, deterministic, and offline**:
 - **Boundary-only doubles:** Inject narrow, SDK-style adapters strictly at true external system boundaries (third-party HTTP APIs, payment/email providers, LLM endpoints, non-deterministic clocks). Never replace core domain logic under test with hardcoded synthetic stubs.
 - **Deterministic async & thread teardown (never `os._exit`):** Close async DB/HTTP clients, pools, timers, and background worker threads inside fixture `finally:` blocks (e.g., `async def` yield fixtures awaiting `client.close()`); never mask lingering non-daemon threads with `os._exit()`.
 - **Consistent suite marker coverage:** Apply test-tier markers (`unit` / `integration` / `e2e`) at module scope (or enforce them via a governance test) rather than scattering per-function decorators so new tests are never silently skipped by fast QA filters.
+- **Portable binary resolution (`PATH`, never `/usr/bin/...`):** Resolve external CLI runtimes (`node`, `python`, `git`, etc.) via `shutil.which(...)` / `PATH` rather than hardcoded OS-specific absolute paths (`/usr/bin/node`, `/usr/local/bin/...`) that break across local machines and CI runners.
 
 ---
 
@@ -61,6 +62,7 @@ Keep unit and seam tests **fast, deterministic, and offline**:
 - **Tautological:** Recomputes the expected value using the same formula as the production code (`expect(add(a, b)).toBe(a + b)` or mirroring logic in the test), so it passes by construction. Expected values must come from an independent source of truth: a known-good literal, a worked example, or the specification.
 - **Test-file stand-ins:** Re-implements production validation, parsing, or handler logic as local helper functions inside the test file instead of calling the actual production seam. Security, parser, and integration tests must exercise real production handlers and validators directly.
 - **Horizontal slicing:** Writing all tests upfront, then writing all implementation. Bulk upfront tests assert *imagined* shapes instead of real behavior and lock in rigid structure before learning from the code. Use **vertical slices** instead: one failing test → one minimal implementation → repeat, letting each tracer-bullet cycle inform the next.
+- **UI seam bypass (`page.evaluate` direct calls):** Browser/Playwright tests that invoke internal `window.verify*` / `window.handle*` functions directly instead of driving real user interactions (clicking cards/buttons, filling and submitting forms, observing rendered DOM) mask unwired event handlers and static decoy labels.
 
 ---
 

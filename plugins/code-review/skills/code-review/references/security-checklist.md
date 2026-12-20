@@ -22,7 +22,8 @@ If the diff touches **only** documentation, comments, changelogs, or static pros
 4. **Secrets & Cryptography**
    - Hardcoded API keys, tokens, private keys, or credentials committed in code, fixtures, or scripts; secrets logged or echoed into errors/artifacts without `<REDACTED>` scrubbing.
    - Auth or signing secrets that accept missing, short (`< 32` chars), or library-default fallback values instead of failing closed.
-   - Signature/MAC verification flaws (non-constant-time comparison, unverified payload fields, signing untrusted remote input with a server's sovereign key, weak RNG for security tokens).
+   - Signature/MAC verification flaws: non-constant-time comparison, unverified payload fields, signing untrusted remote input with a server's sovereign key, weak RNG for security tokens, or truncated key-prefix trust checks (e.g., `pubkey.startswith(TRUSTED[:8])` instead of exact full-key equality).
+   - Signed-vs-rendered split-view & receipt replay: verifying a nested signature or envelope while rendering unverified outer/fallback fields under a "Verified" badge, labeling a valid signature from an arbitrary unknown key identically to a pinned trusted authority, or accepting a signed page/URL receipt without binding its signed URL to `window.location` (never trusting an embedding page's attribute).
 5. **Concurrency, Atomicity & Resource Limits**
    - Check-then-act races on leases, locks, quotas, or file creation; missing rate limits or unbounded memory/CPU amplification on public inputs.
 6. **CI/CD, Hooks & Supply-Chain Boundaries**
