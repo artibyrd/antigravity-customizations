@@ -25,7 +25,7 @@ Read [references/reader-personas.md](./references/reader-personas.md) for the fo
 
 Before spawning the first reader, confirm four facts (infer sensible defaults from the doc if the user didn't specify):
 1. **Target document(s):** Exact absolute paths to the file(s) under review. *(When reviewing multiple docs aimed at different audiences—e.g., a `junior-engineer` user guide alongside a `senior-engineer` maintainer doc—assign each file its own target persona so higher-level docs stop at their own sieve!)*
-2. **Target persona:** One of `vibe-coder`, `junior-engineer`, `senior-engineer` *(default)*, or `domain-expert`.
+2. **Target persona (match the intended audience—do not over-cascade):** One of `vibe-coder`, `junior-engineer`, `senior-engineer` *(default)*, or `domain-expert`. Pin each document's stop-sieve to the actual reader it is written for rather than flattening every guide down to `vibe-coder`: stop operator cookbooks, GPU/infra runbooks, and API specs at `senior-engineer`; stop general engineering essays and tutorials at `junior-engineer`; reserve `vibe-coder` for genuine zero-coding or beginner onboarding guides.
 3. **Top-Down Cascade Sieve sequence** (from [references/reader-personas.md](./references/reader-personas.md)):
    - `senior-engineer` target → `senior-engineer`
    - `junior-engineer` target → `senior-engineer` → `junior-engineer` *(+ optional 1-pass `senior-engineer` accuracy check if technical prose changed substantially)*
@@ -77,8 +77,8 @@ Edits made to resolve Pass $N$'s findings can accidentally introduce *new* confu
    - **Sieve convergence (Zero-Edit Stopping Condition):** The active sieve finishes the moment a pass produces **zero new `ACCEPT` or `LINK` edits** (every finding is `WON'T DO` or `ALREADY DISMISSED`).
 2. **Advancing down the Top-Down Cascade:**
    - Once the active sieve converges, advance to the next persona in your Step 1 cascade plan (keeping only the documents whose target persona reaches that next sieve) and repeat Steps 2–4 until the **target persona** converges to zero-edit.
-3. **Final Accuracy Sanity Check:**
-   - When cascading down to `junior-engineer` or `vibe-coder`, if lower-sieve edits substantially rewrote technical claims (or if the doc makes concrete claims about CLI flags, defaults, UI controls, or auth requirements), run **one final `senior-engineer`** (or `domain-expert`) accuracy sanity check. Unlike the pure cold-start readability sieves in Step 2, explicitly authorize this final sanity-check reviewer to cross-check concrete behavioral claims against the live repository code (read-only) so simplification neither introduces technical errors nor preserves stale doc-vs-code drift.
+3. **Final Code-Verified Accuracy Sanity Check:**
+   - Run **one final `senior-engineer`** (or `domain-expert`) accuracy sanity check whenever **either**: (a) the document contains runnable code snippets, CLI commands/flags, environment variables, file/import paths, or empirical benchmark metrics (even if the document stopped at `senior-engineer`), **or** (b) lower-sieve (`junior-engineer` / `vibe-coder`) edits substantially rewrote technical claims. Unlike the pure cold-start readability sieves in Step 2, explicitly authorize this final reviewer to cross-check every concrete behavioral claim, command, import, and reported metric against the live repository code and source data (read-only) so neither drafting nor simplification leaves broken commands or metric drift.
 4. **Oscillation Tie-Breaker:**
    - If two passes oscillate on the same passage (fixing phrasing A causes a reader to flag phrasing B, and reverting re-flags A), stop immediately and present both variants to the user to pick their preference rather than thrashing.
 

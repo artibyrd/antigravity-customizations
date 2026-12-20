@@ -51,6 +51,11 @@ Use this structure verbatim:
 1. <exact route, command, or file to open>
 2. <concrete behavior or visual invariant to confirm>
 
+<!-- Include whenever the PR adds or meaningfully refreshes docs/guides/blog posts with a dev/preview deploy -->
+### Newly Added & Refreshed Docs (Preview Links)
+- **Newly Added:** <Title> — <direct rendered dev/preview URL>
+- **Refreshed:** <Title> — <direct rendered dev/preview URL>
+
 ## Merge Danger
 
 **Door:** <one-way or two-way>
@@ -88,6 +93,7 @@ Provide concrete proof that the change works, comparing **Before** and **After**
 - **S-tier (Visual / UI changes):** Before/After screenshots, recordings, or browser DOM verification captures when the environment supports it.
 - **A-tier (Execution & Live Probes):** Test results, validator output, console output, or live dev/staging probe responses. For bug fixes or TDD changes, show the exact test case (or minimal pseudocode) that failed before and passes after.
 - **Mk1 Eyeball Walkthrough:** Whenever a change affects rendered UI, CLI ergonomics, docs layout, or live operational endpoints, add a 2–4 step human inspection checklist (exact URL/command, expected state, edge case to eyeball) so the reviewer can sign off in under two minutes. Omit this subsection for purely internal refactors with comprehensive automated proof.
+- **Newly Added & Refreshed Docs (Preview Links):** Whenever a PR adds or meaningfully refreshes user-facing documentation, guides, cookbooks, or blog articles and a dev/preview deployment exists, explicitly list every touched page in **both** the PR description and `walkthrough.md` linked directly to its rendered dev/preview URL (never only a root docs index or raw `.md` source path).
 
 ### Merge Danger
 
