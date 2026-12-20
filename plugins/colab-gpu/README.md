@@ -84,6 +84,7 @@ Ask Antigravity: *"Pair with Google Colab, probe the attached runtime, and run a
 ## Included Files
 
 - [`skills/colab-gpu/SKILL.md`](./skills/colab-gpu/SKILL.md) — Fit gate, 60-second pairing protocol, runtime probe, CCU cost hygiene, ephemeral-VM export & secrets rules, and the 3-step `runtime.unassign()` teardown gate.
+- [`skills/colab-gpu/references/gpu-inference-and-long-runs.md`](./skills/colab-gpu/references/gpu-inference-and-long-runs.md) — Playbook for `run_code_cell` `3m0s` RPC timeouts, stuck `async` cell recovery, checkpoint-before-switch exports, VRAM/layer-spill & Ollama/vLLM tuning, Colab Linux/Python traps, and canonical harness usage.
 
 ## Example Prompts
 
