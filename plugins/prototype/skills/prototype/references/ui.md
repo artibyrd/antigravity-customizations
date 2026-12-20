@@ -17,6 +17,13 @@ If the question is about business logic or state transitions rather than visual 
 
 ## Choosing the Host Shape
 
+### Local Prototype vs. Connected Visual Design MCP
+
+If a visual design MCP (e.g., Stitch) is connected, decide consciously before building and note the choice in one line:
+
+- **Local interactive prototype:** best when the open question is *interaction flow, live state transitions, time/data-driven layout, or custom SVG/canvas behavior*.
+- **Visual design MCP:** best when the open question is *greenfield aesthetic craft, typography, color hierarchy, or design-system exploration*.
+
 ### Sub-Shape A: Adjustment to an Existing Page *(Strongly Preferred for Live Web Apps)*
 
 A UI prototype is far easier to judge when it butts up against the rest of the app: real header, real sidebar, real data density. An isolated canvas hides layout friction.
