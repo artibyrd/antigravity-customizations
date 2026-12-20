@@ -34,12 +34,13 @@ If `colab-mcp` is missing from the active MCP server list, stop and offer to wal
 ### 3. CCU Cost Hygiene (`Prototype Small → Burst Big`)
 `colab-mcp` exposes notebook cell tools only—never a runtime-switch RPC—so the user stays in control of Compute Unit spend:
 
-- **Debug on CPU or T4 first:** Validate data loading, schemas, small sample batches, and export paths on a low-burn CPU or T4 runtime before scaling up.
+- **Debug on CPU or T4 first:** Validate data loading, schemas, small sample batches, and export paths on a low-burn CPU or T4 runtime before scaling up. Import and call the repository's canonical evaluation/scoring primitives directly (never hand-roll inline scorers) and assert non-empty configs and ground-truth labels on the smoke slice.
 - **Request an explicit burst:** Once the pipeline runs cleanly end-to-end, ask the user to switch **Runtime → Change runtime type** in the paired Colab tab to the smallest GPU tier that fits VRAM/throughput needs (e.g., T4/L4 for moderate workloads; A100/H100 for large models or heavy batch jobs), then re-run the probe cell to confirm CUDA attachment.
 - **Keep high-tier GPUs working, not idling:** Disconnect or avoid attaching high-tier GPUs during extended architecture discussions or code reviews.
+- **Long-running cells, recovery & local inference servers:** Read [references/gpu-inference-and-long-runs.md](./references/gpu-inference-and-long-runs.md) before running multi-minute GPU jobs, Ollama/vLLM batches, or multi-tier GPU handoffs — it covers `run_code_cell`'s `3m0s` RPC timeout (`get_cells` + `schedule` monitoring), stuck `async` cell recovery (`Interrupt execution` + daemon restart), VRAM/layer-spill checks, and Colab Linux/Python gotchas.
 
 ### 4. Ephemeral VM, Artifact Export & Secrets Hygiene
-- **Assume VM disk is volatile:** Stage large inputs and outputs through cloud storage, Google Drive, or git rather than trusting `/content` across disconnects.
+- **Assume VM disk is volatile (especially on runtime switches):** Switching **Runtime → Change runtime type** wipes `/content`. Write per-unit checkpoints during long runs and export every completed artifact off the VM *before* switching tiers or disconnecting (via cloud storage, Google Drive, git, or `sha256`-verified `gzip+base64` stdout for compact JSON/metrics).
 - **Export lightweight deterministic artifacts:** Pull compact, versionable outputs back into the local repository (exported model weights/ONNX, datasets, JSON/Parquet metrics, rendered assets) instead of treating notebook cell state as the source of truth.
 - **Keep credentials out of cells:** Read API keys and service tokens via Colab Secrets (`from google.colab import userdata; userdata.get("KEY_NAME")`) or short-lived cloud auth (`google.colab.auth.authenticate_user()`). Redact secrets (`<REDACTED>`) in any output copied back into session artifacts.
 

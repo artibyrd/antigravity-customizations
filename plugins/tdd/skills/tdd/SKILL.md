@@ -63,6 +63,8 @@ Keep unit and seam tests **fast, deterministic, and offline**:
 - **Test-file stand-ins:** Re-implements production validation, parsing, or handler logic as local helper functions inside the test file instead of calling the actual production seam. Security, parser, and integration tests must exercise real production handlers and validators directly.
 - **Horizontal slicing:** Writing all tests upfront, then writing all implementation. Bulk upfront tests assert *imagined* shapes instead of real behavior and lock in rigid structure before learning from the code. Use **vertical slices** instead: one failing test → one minimal implementation → repeat, letting each tracer-bullet cycle inform the next.
 - **UI seam bypass (`page.evaluate` direct calls):** Browser/Playwright tests that invoke internal `window.verify*` / `window.handle*` functions directly instead of driving real user interactions (clicking cards/buttons, filling and submitting forms, observing rendered DOM) mask unwired event handlers and static decoy labels.
+- **Vacuous bare-substring governance checks:** Asserting `assert "0.30" in doc_text` or unanchored numeric substrings can pass accidentally against unrelated text (`"30"`, `"0.3"`, timestamps, or version strings). Use word-boundary or context-anchored regexes and verify parity/governance gates with a single-constant mutation check (mutating one expected constant must turn the test red).
+- **Multi-provider default leakage:** Whenever a profile or factory forwards a default model ID or vendor option into a multi-provider resolver, test at least one single-key non-default provider environment so Vendor A's default identifier never leaks into Vendor B's client.
 
 ---
 
