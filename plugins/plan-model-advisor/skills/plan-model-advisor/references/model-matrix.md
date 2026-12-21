@@ -75,4 +75,5 @@ Swarms are **quota-heavy** and introduce coordination overhead; use them only wh
 - **Prerequisites First:** Shared schemas, core domain models, and interface contracts must land before parallel workers fan out.
 - **Context-Window Slicing & Sparse Briefs:** Size each worker's assignment to a bite-sized vertical slice (~150k-token working budget) drawn from the ready task-graph frontier, and pass sparse context pointers (plan paths, file paths, commit SHAs, ADRs) instead of pasting long prose into briefs.
 - **Explicit Model Pinning:** Antigravity swarm coordinators default every worker to the coordinator's model unless the user explicitly specifies per-worker models—always provide a ready-to-paste launch instruction naming the exact model pins.
+- **Milestone-Scoped Roster Names:** In multi-milestone conversations, prefix worker names by milestone or phase (e.g., `m2-verifier`, `m5-verifier`) because killed roster names remain reserved for the conversation's lifetime.
 - **Verifier Discipline:** Verifiers inspect diffs, run test/governance gates, and `@mention` the author with findings; they never edit the author's files directly.
