@@ -39,7 +39,7 @@ Initialize one **Cumulative Triage Ledger** for this run (recording Sieve/Person
 
 ### 2. Spawn a Pure Cold-Start Fresh Reader (`invoke_subagent`)
 
-For the **active sieve's persona**, spawn a fresh, read-only subagent (`TypeName: "research"`) with **zero** conversation history and **zero** priming from prior sieves, prior passes, or `WON'T DO` dismissals. *(If `invoke_subagent` is unavailable, explicitly simulate a cold-start read under the same constraints and note the fallback.)*
+For the **active sieve's persona**, spawn a fresh, read-only subagent (`TypeName: "research"`) with **zero** conversation history and **zero** priming from prior sieves, prior passes, or `WON'T DO` dismissals. *(If `invoke_subagent` is unavailable, explicitly simulate a cold-start read under the same constraints and note the fallback; inside a multi-worker swarm without `invoke_subagent`, pair the author's simulated pass with a dedicated cold-start read-only `verifier` worker on the board to preserve independent fresh eyes.)*
 
 Give the subagent **only**:
 - The exact absolute path(s) of the document(s) active in this sieve.
@@ -72,6 +72,7 @@ Assign each finding exactly one disposition:
 - **Reserve backticks for real code:** Use inline backticks only for commands, flags, file paths, env vars, and code symbols—never for plain numbers, metrics, ratios, prices, or version labels in prose.
 - **Keep callouts and tables right-sized:** Target `<= ~60` words per callout box (`> [!NOTE]` / `> [!IMPORTANT]`), `<= 4–5` columns per table, and short scannable cells (`<= ~120` chars). Convert prose-heavy tables into subheading + bullet cards, and move raw 7+ column benchmark dumps into `<details>` or a linked data artifact.
 - **Protect the happy path:** On quickstarts and guides, keep the primary working flow above the fold and push OS edge cases or advanced options into progressive disclosure.
+- **Protect verbatim signed & auto-generated artifacts:** Never mutate cryptographically signed payloads (such as verbatim signed JSON receipts) or auto-generated registry tables solely to clear a heuristic readability advisory—record them as `WON'T DO (global)` with rationale.
 
 ---
 

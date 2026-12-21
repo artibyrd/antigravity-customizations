@@ -26,7 +26,7 @@ Read [references/model-matrix.md](./references/model-matrix.md) for current mode
 ### 0. Check Model Matrix Freshness (Live Preflight)
 Before scoring the plan, verify that [references/model-matrix.md](./references/model-matrix.md) reflects the models currently available in Antigravity:
 
-1. Call `swarm` with `action: "models"` and `all: true` (read-only; does not launch a swarm) to fetch the live list of available model IDs and display names.
+1. Call `swarm` with `action: "models"` and `all: true` (read-only; does not launch a swarm) to fetch the live list of available model IDs and display names. *(Note: live session quotas do not reflect weekly provider caps—if the user flags an exhausted provider/family cap, immediately exclude that family and route to the best distinct-tier fallback.)*
 2. Compare the live model IDs against the **Tracked Model Catalog** in [references/model-matrix.md](./references/model-matrix.md):
    - **Up to date** (no unrecognized model IDs and no currently recommended models missing): proceed directly to Step 1 without extra web searches.
    - **Stale** (new models/effort tiers appeared, or recommended models were removed):
@@ -36,7 +36,7 @@ Before scoring the plan, verify that [references/model-matrix.md](./references/m
    - **If `swarm` is unavailable:** Proceed with [references/model-matrix.md](./references/model-matrix.md) and note the `Last verified` date in the brief.
 
 ### 1. Gather Context & Resolve Profile
-1. Read the target implementation plan (e.g., `implementation_plan.md`, a topic plan artifact, or the plan in chat).
+1. Read the target implementation plan (e.g., `implementation_plan.md`, a topic plan artifact, or the plan in chat). On multi-milestone plans, scope your brief strictly to **one active milestone at a time** rather than pre-routing unstarted future milestones in the same turn.
 2. **Explore-First Guardrail:** Resolve factual questions (file layout, test suites, existing interfaces, repo invariants) by inspecting the codebase and artifacts yourself—never ask the user questions the repo can answer. Reserve questions strictly for unstated user preferences or scope decisions.
 3. If working inside a workspace, scan the root `AGENTS.md` (if present) to note critical safety invariants, governance test gates, and multi-repo boundaries.
 4. Determine the active **Optimization Profile** using this precedence order:
@@ -82,7 +82,7 @@ Present a concise, scannable brief using this structure:
    - If **Recommended**:
      - **Coordinator Model**, **Sequencing Gate** (prerequisite contracts/phases that must land first), and **Ready Frontier** (which slices can run concurrently right away).
      - **Worker Roster Table**: `Worker Name` | `Owns (No Overlap)` | `Workspace` | `Model & Effort` | `Role`
-     - **Ready-to-Paste Launch Prompt**: A concise instruction the user can paste into `/teamwork` enforcing the exact worker split, workspace isolation, per-worker model pinning, sparse context pointers, and QA-gated sequencing (noting any host pre-flight steps—branch creation, new package installs—to run in the parent session first, with git commits/PR creation left to the parent session).
+     - **Ready-to-Paste Launch Prompt**: Emit inside a fenced ```` ```text ```` code block (never a markdown `>` blockquote, so the user gets clean one-click copy/paste with zero `>` prefix pollution) enforcing the exact worker split, workspace isolation, per-worker model pinning, sparse context pointers, and QA-gated sequencing (noting any host pre-flight steps—branch creation, new package installs—to run in the parent session first, with git commits/PR creation left to the parent session).
 7. **Cloud GPU Offload** *(conditional — include ONLY when Step 2 flags genuine GPU/batch-compute phases; omit this section completely on standard CPU/web plans)* — 1–2 lines naming the specific offloadable phase(s) and noting cloud GPU execution options (such as `colab-mcp` / a Colab GPU workflow skill if available).
 
 ---
