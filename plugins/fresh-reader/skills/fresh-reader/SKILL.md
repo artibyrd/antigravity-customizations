@@ -48,8 +48,9 @@ Give the subagent **only**:
   > *"You are a read-only fresh reader matching this persona: `<persona>`. Read ONLY the listed document(s) linearly from top to bottom. Do NOT inspect other repository files, code, or external context to fill in missing background—only report what breaks comprehension or accuracy on a first read of these exact files. Do NOT edit files.*
   > *Report EVERY genuine issue you hit (do not arbitrarily truncate on long docs), citing exact `file:line` or section headings, grouped into:*
   > 1. ***Blocking Confusion / Technical Flaw:** Undefined jargon for your persona, missing prerequisites/starting points, contradictory statements, unstated assumptions, notation/definition drift, or technical inaccuracies.*
-  > 2. ***Friction / Missing 'How Do I Use This?':** Passages that explain what a feature does without showing what the reader actually types, runs, or configures; examples too niche/advanced for your persona; immediate unanswered next questions; or internal maintainer metadata (e.g., sprint/wave numbers) that adds noise.*
-  > 3. ***Optional Polish:** Minor phrasing, ordering, or scannability improvements."*
+  > 2. ***Friction / Missing 'How Do I Use This?':** Passages that explain what a feature does without showing what the reader actually types, runs, or configures; buried happy paths (edge cases or architectural disclaimers crowding out the first-screen quickstart); examples too niche/advanced for your persona; immediate unanswered next questions; or internal maintainer metadata (e.g., sprint/wave numbers) and synthetic boilerplate padding that add noise.*
+  > 3. ***Visual Scannability / Readability Clutter:** Nested parenthetical definitions or double em-dashes stuffed into long sentences; plain numbers, scores, ratios, prices, or versions wrapped in inline code backticks instead of reserving backticks for real code/identifiers; overly wide tables (`> 4–5` columns) or multi-sentence prose paragraphs jammed into narrow table cells; bloated callout boxes (`> ~60` words); or wall-of-text paragraphs (`> 5` lines).*
+  > 4. ***Optional Polish:** Minor phrasing, ordering, or flow improvements."*
 
 ---
 
@@ -65,6 +66,12 @@ Assign each finding exactly one disposition:
 | **`LINK, DON'T INLINE (Fixed)`** | The concept legitimately belongs in a companion doc, plugin README, or `GLOSSARY.md`, not inlined here. | Add a crisp 1-clause plain-English gloss (calibrated to this persona) plus a clickable link to the authoritative file. If the finding exposes a missing or fuzzy domain term and the repo uses `GLOSSARY.md` (e.g., via `domain-modeling`), update or propose adding that pure-domain term in `GLOSSARY.md` rather than duplicating definitions across docs. |
 | **`WON'T DO (<rationale>)`** | False positive or intentional trade-off: standard terminology expected of *this* persona, a request to inline material intentionally kept behind a progressive-disclosure link, an out-of-scope audience request, or a stylistic preference with no comprehension/accuracy loss. | Make **no edit**; record the finding, rationale, and **carryover scope** (`global` vs. `persona-only`) in the Dismissed Findings Ledger. |
 | **`ALREADY DISMISSED`** | A subsequent cold-start reader raises a concern already answered by a matching ledger entry (`scope: global`, or `scope: persona-only` within the *same* persona). | Make **no edit**; point to the existing `WON'T DO` ledger entry. *(Never use a `senior-engineer` `persona-only` dismissal to silence a `junior-engineer` or `vibe-coder` flagging unfamiliar jargon!)* |
+
+**Readable Remediation Rule (Anti-Over-Inlining):** When applying `ACCEPT` or `LINK` fixes, keep the prose clean and scannable—never degrade readability while answering reader questions:
+- **No nested parenthetical bloat:** Do not stuff parenthetical glosses, caveats, or double em-dashes into already-long sentences. Split into a short standalone sentence, tuck secondary caveats into a collapsible `<details>` block, or link out to a companion doc or `GLOSSARY.md`.
+- **Reserve backticks for real code:** Use inline backticks only for commands, flags, file paths, env vars, and code symbols—never for plain numbers, metrics, ratios, prices, or version labels in prose.
+- **Keep callouts and tables right-sized:** Target `<= ~60` words per callout box (`> [!NOTE]` / `> [!IMPORTANT]`), `<= 4–5` columns per table, and short scannable cells (`<= ~120` chars). Convert prose-heavy tables into subheading + bullet cards, and move raw 7+ column benchmark dumps into `<details>` or a linked data artifact.
+- **Protect the happy path:** On quickstarts and guides, keep the primary working flow above the fold and push OS edge cases or advanced options into progressive disclosure.
 
 ---
 
