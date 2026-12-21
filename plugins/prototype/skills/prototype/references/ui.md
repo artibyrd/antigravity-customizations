@@ -93,6 +93,13 @@ Required switcher behaviors:
 - **Visually distinct:** style as a high-contrast floating pill with subtle shadow so nobody mistakes it for part of the UI under evaluation.
 - **Hidden in production builds:** for in-app prototypes, gate rendering on a non-production environment check (`process.env.NODE_ENV !== 'production'` or framework equivalent) so a stray merge can never expose the bar to end users.
 
+### 4b. Surface & Viewport Realism (Themes, Gradients & Depth)
+
+When prototyping themes, background gradients, elevation, or accessibility-sensitive visuals:
+- **Give ambient visuals full-viewport vertical space:** Separate Light and Dark surfaces behind a top-level mode toggle rather than cramming both into small stacked cards where gradients and subtle contrast cannot be judged.
+- **Design Dark and Light depth cues independently:** Light surfaces read depth via dark shadows; dark surfaces collapse into black unless depth is reinforced with luminous specular rim catch-lights or stepped neutral shoulders.
+- **Include a live simulator for dynamic or perceptual traits:** Pair time-of-day transitions with a scrubber and transition replay controls, and pair color-accessibility proposals with a live CVD simulation toggle so reviewers judge real behavior directly.
+
 ### 5. Hand It Over
 
 Share the exact preview URL and `?variant=` keys (or clickable `file://` link / browser preview / `generative_ui` widget for standalone HTML—never assume `open` or `xdg-open`). Expect hybrid feedback like *"keep the navigation from B with the detail pane from C"*; that synthesis is usually the real design.
