@@ -27,11 +27,11 @@ The two branches produce very different artifacts, so picking the wrong one wast
 ## Rules That Apply to Both Branches
 
 1. **Throwaway from day one, and never pollute the repo root.**
-   - **Standalone HTML prototypes** (all logic prototypes, and standalone UI explorations with no host web app): save to the session **scratch or artifact directory** (`<appDataDir>/brain/<conversation-id>/scratch/prototype-<slug>.html`) — or render interactively inline using Antigravity's built-in `generative_ui` skill / browser preview — so nothing throwaway clutters the repository root.
+   - **Standalone HTML prototypes** (all logic prototypes, and standalone UI explorations with no host web app): write directly to the conversation **artifact directory** (`<appDataDir>/brain/<conversation-id>/prototype_<slug>.html`) as a user-facing artifact (`ArtifactMetadata: { UserFacing: true, RequestFeedback: false }`) so the user can open and click through variations natively inside Antigravity with zero repo pollution (fall back to the session `scratch/` directory only on non-artifact harnesses).
    - **In-app UI prototypes** (variants embedded in an existing app route): obey the project's existing routing convention, name files/routes unmistakably with `prototype`, and keep every throwaway file easy to delete before committing.
 2. **Trivial to view and run (no shell-opener assumptions).**
    - Never assume `open` or `xdg-open` exists in the environment.
-   - For standalone HTML prototypes, present a clickable `file://` link to the scratch/artifact file, preview it in Antigravity's browser view, or render it interactively with `generative_ui`.
+   - For standalone HTML prototypes, surface the user-facing artifact directly in Antigravity (or render interactively with `generative_ui` / preview in the browser pane), falling back to a clickable `file://` link only when artifact rendering is unavailable.
    - For in-app UI prototypes, launch or document one single project command (`pnpm dev`, `npm run dev`, `just dev`, `python3 ...`) and give the exact URL with `?variant=` keys.
 3. **No persistence by default.** State lives in memory. Persistence is usually the thing the prototype is *checking*, not something it should depend on. If the question explicitly involves a database or storage, use a scratch DB or local file with an unmistakable `PROTOTYPE_WIPE_ME` name.
 4. **Skip the polish.** No tests, no error handling beyond keeping the prototype runnable, no premature abstractions. The goal is learning fast.
