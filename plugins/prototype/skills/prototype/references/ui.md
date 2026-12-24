@@ -99,6 +99,7 @@ When prototyping themes, background gradients, elevation, or accessibility-sensi
 - **Give ambient visuals full-viewport vertical space:** Separate Light and Dark surfaces behind a top-level mode toggle rather than cramming both into small stacked cards where gradients and subtle contrast cannot be judged.
 - **Design Dark and Light depth cues independently:** Light surfaces read depth via dark shadows; dark surfaces collapse into black unless depth is reinforced with luminous specular rim catch-lights or stepped neutral shoulders.
 - **Include a live simulator for dynamic or perceptual traits:** Pair time-of-day transitions with a scrubber and transition replay controls, and pair color-accessibility proposals with a live CVD simulation toggle so reviewers judge real behavior directly.
+- **Bespoke Visual Assets & Covers (One-by-One Proof Sheets):** When generating bespoke artwork, covers, or hero visuals for a collection, explore **one subject at a time** across 3–4 radically different visual styles in a single proof sheet rather than batch-generating an entire set from one broad prompt. Composite real title typography over the winning concept before locking so legibility and framing are verified in context.
 
 ### 5. Hand It Over
 
