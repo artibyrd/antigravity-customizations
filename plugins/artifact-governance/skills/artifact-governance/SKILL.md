@@ -55,6 +55,7 @@ Classify every substantial document or artifact into exactly one paradigm and pl
 3. **Never Blindly Overwrite:** Calling `write_file(..., Overwrite: true)` on an existing `implementation_plan.md` or `walkthrough.md` with only a new task's content destroys prior milestone history and is strictly forbidden.
 4. **Surgical Amendments Only on Request:** Modify earlier milestone sections only when the user explicitly asks to revise the master plan itself, using targeted `edit_file` edits on the specific lines.
 5. **Dedicated Topic Artifacts for Independent Follow-Ups:** Route standalone sub-proposals, exploratory designs, UI audits, or pre-merge remediation plans to a dedicated artifact file in `<appDataDir>/brain/<conversation-id>/<topic>_implementation_plan.md` (or `<topic_slug>.md`) rather than crowding or overwriting the master ledger.
+6. **Iterative Feedback Is Not Lock-In Approval:** On multi-round review artifacts (copy sheets, design option sheets, checklists), treat inline comments or revision requests on a section as an updated draft round—only mark that section locked or commit it to code after the user explicitly confirms the finalized round.
 
 ### Automatic Recovery (`transcript_full.jsonl`)
 If `implementation_plan.md` or `walkthrough.md` is accidentally clobbered or truncated:
