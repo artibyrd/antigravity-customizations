@@ -15,6 +15,7 @@ When a repository uses `just` (or a comparable task runner) for developer and op
 - **Point-of-Action Guidance Banners:** Print concise directional beacons directly from toolchain recipes and helper scripts (showing the verified state and exact next command) rather than stuffing long procedural checklists into `AGENTS.md`.
 - **Explicit Safe `[default]` Recipe:** Always declare an explicit `[default]` `[group('help')]` `default:` recipe running `@just --list` (with an optional short compass banner) so bare `just` never executes builds, tests, or the first imported recipe.
 - **Graceful Multi-Process Dev Teardown:** In dev-stack recipes spawning background servers, invoke binaries directly (avoiding nested `npm run` signal noise), detach interactive raw-TTY modes (`</dev/null`, e.g., Wrangler `--show-interactive-dev-session=false`), trap `INT`/`TERM` to signal each child process tree (`pkill -TERM -P` + `kill`), and `wait` with a bounded fallback before exiting `0`.
+- **Variadic CLI Passthroughs (`[positional-arguments]`):** For `just` recipes forwarding `*args` to an underlying CLI, annotate `[positional-arguments]` and expand `"$@"` instead of unquoted `{{args}}` so quoted arguments containing spaces are never word-split.
 
 ---
 
