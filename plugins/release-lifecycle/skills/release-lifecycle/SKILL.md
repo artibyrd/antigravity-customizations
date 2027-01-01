@@ -60,7 +60,7 @@ State the detected mode explicitly at the top of your release checklist. Never b
 1. **Clean Working Tree & Parity:** Confirm all intended edits are staged/committed cleanly (`git diff --quiet` after commit) and every detected version manifest agrees on the target version.
 2. **Sync `CHANGELOG.md` and `ROADMAP.md`** (Section 3).
 3. **Commit & Tag:** Create a clean release commit and annotated tag (`git tag -a vX.Y.Z -m "Release vX.Y.Z"`).
-4. **Publish & Verify *(only when remote/CI exists and user approved)*:** Push branch and tag, monitor any release workflow, and confirm live deployment health if applicable.
+4. **Publish & Verify *(only when remote/CI exists and user approved)*:** Keep local QA and tag creation inside the sandbox and elevate only the isolated remote push/watch commands; push branch and tag, monitor any release workflow, and confirm live deployment health if applicable.
 
 ### Phase 3: `/learn` Retrospective
 Immediately after the feature version ships, capture institutional memory while context is fresh:
