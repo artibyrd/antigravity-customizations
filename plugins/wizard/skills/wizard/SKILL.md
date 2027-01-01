@@ -26,6 +26,7 @@ Hold these invariants on every generated wizard:
 2. **Hidden secret input (`read -rs`):** Always capture passwords, API keys, tokens, private keys, and connection strings with `ask_secret` (never `ask`).
 3. **Never echo or leak secrets (`<REDACTED>`):** Never print captured secret values to stdout, stderr, logs, summaries, or chat transcripts—print only variable names or `<REDACTED>`. Never pass secret values on command-line arguments where process lists (`ps`) can expose them (`set_secret` pipes via stdin).
 4. **Never execute the wizard end-to-end as the agent:** Wizards open browsers and prompt for human secrets. Verify statically (`bash -n`, `shellcheck` if installed) and hand the script to the user to run in their own terminal.
+5. **Non-interactive CLI & `--dry-run` safety (zero hidden prompts):** Never redirect stdout/stderr to `/dev/null` around package runners or CLIs that may prompt interactively (e.g., `npx` asking `Ok to proceed? (y)`). Prefer binaries already on `PATH`, pass non-interactive flags (`npx --yes`), attach `</dev/null` to non-interactive preflight probes, print a visible status line before slow network checks, and provide a fast `--dry-run` mode for standalone operator scripts.
 
 ---
 
