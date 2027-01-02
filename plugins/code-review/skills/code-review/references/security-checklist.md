@@ -11,6 +11,7 @@ If the diff touches **only** documentation, comments, changelogs, or static pros
 
 1. **Auth, Authorization & Trust Boundaries**
    - Unauthenticated or under-authorized endpoints, missing tenant/object ownership checks (IDOR), or trusting caller-supplied identity/role/family/text fields that must be derived or fetched server-side.
+   - Multi-party quorum, voting, or consensus gates that accept self-minted identities and self-declared diversity attributes without a verifiable trust anchor (allowlisted/operator authority or earned reputation), or allow unauthenticated callers to pre-stuff finite slots and lock out trusted participants.
    - Fail-open guards where a parse error, empty value, or depth limit silently grants privilege or skips validation, inverted boolean auth guards, or wildcard CORS (`*`) paired with `allow_credentials`.
    - Client-side offline caches (IndexedDB/localStorage) in multi-user apps that fail to wipe domain records on sign-out or account switch.
 2. **Injection & Unsafe Sinks**

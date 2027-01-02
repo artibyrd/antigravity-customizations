@@ -26,6 +26,7 @@ Before writing a single sentence of the assessment:
 2. **Verify against actual shipped code:** Trace each major claim directly into the implementation, entrypoints, tests, and data artifacts. Measure concrete facts (file sizes, line counts, test coverage of real paths vs. mocks, governance-to-feature ratios).
 3. **Never accuse from filenames or surface greps alone:** Before labeling anything "stubbed", "vaporware", "untested", or "coupled", read the full module and its tests.
 4. **Track self-corrections honestly:** If deeper inspection disproves an initial suspicion, drop or narrow the concern rather than defending a weak critique—and summarize major disproved hypotheses in an optional closing appendix so the user sees what held up under scrutiny.
+5. **Sweep untouched legacy surfaces:** After multi-wave remediation sprints, explicitly audit *untouched legacy routes, scripts, and configs* alongside recently modified code—diff-scoped PR reviews systematically miss pre-existing defects on stagnant files.
 
 ---
 
@@ -99,4 +100,5 @@ Save the assessment as a point-in-time **Historical Artifact** (e.g., `<appDataD
 
 - **Respect earned engineering, expose real gaps:** Never manufacture fake flaws to look "critical", and never soften a real defect to be polite.
 - **Distinguish deliberate trade-offs from bugs:** Check `docs/adr/` or architecture docs before faulting an unusual design—if a trade-off was intentional and honestly documented, evaluate its consequences rather than treating it as an oversight.
+- **Two-stage launch sign-off & P0 stop bar:** For pre-release sign-off audits, run **Stage 1** on an abundant-quota model (live probes, local QA, untouched-legacy pre-screen) to close obvious P0s first and curate a compact manifest (`<= 12` files with exact `file:line` focus ranges), then run **Stage 2** with a fresh cross-family reviewer attacking only that manifest under a strict **P0-only stop bar** (`GO` when 0 verified P0s remain; log P1/P2s as non-blocking follow-ups without looping). Scope any post-fix Pass 2 re-verification strictly to the remediation diff rather than re-auditing the whole repo.
 - **Separate diff review from system audit:** If the user only wants a review of uncommitted changes or a single PR diff, recommend diff-level code review instead of a whole-repository reality check.
