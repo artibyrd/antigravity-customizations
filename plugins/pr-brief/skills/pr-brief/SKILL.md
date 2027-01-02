@@ -84,6 +84,7 @@ Read [references/visual-menu.md](./references/visual-menu.md) and pick the **sma
 - **Whole block** when most of the code is new or omitted context hides ownership/order
 
 Place each visual immediately next to the short text it supports. Keep only load-bearing calls, files, props, states, and boundaries. Pick one visual—or a small pair for multi-part PRs—never all of them.
+- **Plain-English Human Prose (Zero Code Confetti):** Write top-level summaries and `Mk1 Eyeball Walkthrough` steps in plain language using user-visible labels (button names, screen labels, observable behaviors)—never pack prose sentences with internal hex addresses, wire/audio IDs, class names, or build flags; keep code symbols and file paths in code blocks or a clearly separated technical layer list.
 For large multi-slice or `/teamwork` milestones spanning multiple subsystems (>~10 files), pair the top-level flow diagram with a concise **Guided Tour by Layer** subsection linking each subsystem's key files, load-bearing formulas/contracts, and resolved audit findings so the reviewer can build a complete mental model before Mk1 Eyeball sign-off.
 
 ### Evidence (and Mk1 Eyeball Walkthrough)
